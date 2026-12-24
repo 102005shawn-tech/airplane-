@@ -112,7 +112,7 @@
   .overlay{position:fixed;inset:0;z-index:10;display:none}
   .overlay.on{display:block}
   #menu{background:linear-gradient(100deg,rgba(5,15,26,.78) 0%,rgba(5,15,26,.45) 46%,rgba(5,15,26,0) 75%)}
-  #menuPanel{position:absolute;left:max(20px,4vw);top:50%;transform:translateY(-50%);width:min(580px,calc(100vw - 40px));max-height:94dvh;overflow-y:auto;padding:6px 2px;scrollbar-width:none}
+  #menuPanel{position:absolute;left:max(20px,4vw);top:50%;transform:translateY(-50%);width:min(580px,calc(100vw - 40px));max-height:94dvh;overflow-y:auto;padding:6px 2px;scrollbar-width:none;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   #menuPanel::-webkit-scrollbar{display:none}
   .kicker{font-size:12px;letter-spacing:.34em;color:#ffd34d;font-weight:800}
   #menu h1{font-size:clamp(34px,7vw,54px);margin:6px 0 4px;font-weight:900;line-height:1.12;text-shadow:0 3px 18px rgba(0,0,0,.6)}
@@ -146,7 +146,7 @@
   #keysBox kbd{background:#17334a;border:1px solid #3d6a8c;border-bottom-width:3px;border-radius:5px;padding:0 6px;font-family:ui-monospace,monospace;font-size:12px;color:#fff}
   .menuFoot{font-size:12px;color:#9dbfd6;line-height:1.6}
 
-  .centerCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 32px));max-height:92dvh;overflow-y:auto;padding:22px 22px 18px;text-align:center;background:rgba(7,19,31,.88)}
+  .centerCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 32px));max-height:92dvh;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;padding:22px 22px 18px;text-align:center;background:rgba(7,19,31,.88)}
   .centerCard h2{margin:0 0 6px;font-size:28px;font-weight:900}
   .centerCard p{color:#c9e2f2;line-height:1.65;font-size:14.5px;margin:6px 0}
   .statGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0}
@@ -156,6 +156,34 @@
   #dim{background:rgba(4,12,20,.55)}
 
   #errBox{position:fixed;left:10px;right:10px;bottom:10px;z-index:50;display:none;background:#5c1710;color:#ffe3de;border:1px solid #ff8a7a;border-radius:10px;padding:10px 14px;font-size:13px}
+
+  /* ---------- memorial (Tribute in Light) ---------- */
+  #memorial{z-index:12;background:rgba(3,9,17,.74);backdrop-filter:blur(3px)}
+  #memorialCard{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(580px,calc(100vw - 28px));max-height:92dvh;overflow-y:auto;padding:26px 28px 22px;text-align:left;background:linear-gradient(180deg,#0b1e33,#060f1c);border:1px solid rgba(168,212,245,.45);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.65);touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .memBeams{display:flex;justify-content:center;gap:36px;height:92px;margin-bottom:2px}
+  .memBeams span{width:34px;height:100%;background:linear-gradient(to top,rgba(214,238,255,.98),rgba(150,205,255,.42) 52%,rgba(150,205,255,0));box-shadow:0 0 26px rgba(150,205,255,.55)}
+  .memBase{height:2px;background:linear-gradient(90deg,transparent,rgba(190,226,252,.85),transparent);margin:0 12px 16px}
+  #memorialCard .memKicker{text-align:center;font-size:11px;letter-spacing:.3em;color:#9fd0ee;font-weight:800}
+  #memorialCard h2{text-align:center;margin:5px 0 2px;font-size:29px;font-weight:900;color:#f2f8fd}
+  #memorialCard .memSub{text-align:center;color:#b9d9ec;font-size:13.5px;margin:0 0 16px}
+  .memStats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:0 0 6px}
+  .memStats .st{background:rgba(23,51,74,.55);border:1px solid rgba(140,200,235,.25);border-radius:10px;padding:9px 4px;text-align:center}
+  .memStats .st .v{font-size:19px;font-weight:900;color:#eaf6ff}
+  .memStats .st .l{font-size:11px;color:#9fd0ee;letter-spacing:.08em;margin-top:1px}
+  .memSec{margin:15px 0 0}
+  .memSec h4{margin:0 0 4px;font-size:12px;letter-spacing:.2em;color:#9fd0ee}
+  .memSec p{margin:0;font-size:14.5px;line-height:1.78;color:#e2f0f9}
+  .memClose{margin:18px 0 2px;text-align:center;font-size:15px;font-weight:800;color:#ffe9a8;line-height:1.7}
+  #btnMemorialClose{display:block;width:100%;min-height:52px;margin-top:12px;border-radius:13px;border:1px solid rgba(190,226,252,.7);background:linear-gradient(120deg,#cfe9fb,#9fd0ee);color:#0a2238;font-size:16px;font-weight:900}
+  #btnMemorialClose:active{transform:translateY(1px)}
+  @media (max-width:640px){
+    #memorialCard{padding:20px 18px 16px}
+    .memBeams{height:70px;gap:28px}
+    .memBeams span{width:27px}
+    #memorialCard h2{font-size:24px}
+    .memStats .st .v{font-size:16px}
+    .memSec p{font-size:13.5px;line-height:1.7}
+  }
 
 
   /* ---------- cockpit learning UI ---------- */
@@ -384,7 +412,7 @@
   <div id="menuPanel">
     <div class="kicker">1903 → TODAY · FLIGHT SCHOOL</div>
     <h1>從萊特兄弟<br>飛到現代座艙</h1>
-    <p class="sub">五台飛機排成一條航空史：1903 年趴在木布雙翼上、1949 年鼻頭進氣的軍刀機，再到現代玻璃座艙。先選一台，坐進第一人稱認識儀表，親手起飛、穿越光圈、降落回跑道。</p>
+    <p class="sub">五台飛機排成一條航空史：1903 年趴在木布雙翼上、1949 年鼻頭進氣的軍刀機，再到現代玻璃座艙。先選一台，坐進第一人稱認識儀表，親手起飛、穿越光圈、降落回跑道。東邊城市上空有兩道紀念光柱，路過時會停下來，讀一段 2001 年的故事並致意。</p>
     <div class="segLabel">選擇機型 AIRCRAFT · 由舊到新</div>
     <div id="acRow">
       <button class="acCard" data-ac="wright" aria-label="選擇萊特原型機">
@@ -448,6 +476,10 @@
       <kbd>C</kbd> 切換視角　<kbd>R</kbd> 回到跑道　<kbd>P</kbd> 暫停　<kbd>M</kbd> 靜音<br>
       手機：左下駕駛桿控制俯仰與傾斜，右側滑桿推油門。<br>座艙視角：拖曳畫面環顧面板，點數字標籤學儀表；<kbd>J</kbd><kbd>L</kbd><kbd>I</kbd><kbd>K</kbd> 也能轉頭，<kbd>1</kbd>–<kbd>8</kbd> 直接打開學習點。
     </div>
+    <button class="bigBtn" id="btnMemorialMenu" style="min-height:52px">
+      <span style="font-size:19px;letter-spacing:2px;color:#bfe3ff">‖</span>
+      <span><span class="bt" style="font-size:15px">紀念光柱・悼念說明</span><div class="bs">2001.09.11 · 自由飛行路過城市上空時，也會自動停下來致意</div></span>
+    </button>
     <div class="menuFoot" id="menuFoot">飛行中點儀表標籤會先暫停，讓你安心看完再飛。</div>
   </div>
 </div>
@@ -483,7 +515,7 @@
       F 襟翼（低速升力）· G 起落架 · C 視角 · R 重飛 · P 暫停 · M 靜音<br><br>
       <b>觸控</b><br>
       左下駕駛桿：上下俯仰、左右傾斜。右側滑桿：油門。右下按鈕：襟翼 / 起落架 / 煞車（按住）。<br><br>
-      <b>座艙學習</b><br>拖曳畫面（或按上方「前方／儀表板／左窗／右窗／控制台」）環顧面板；點數字標籤或按「學」打開學習清單，每個儀表都有一題小檢查，答對就打勾。飛行中打開學習卡會自動暫停。<br><br><b>飛行小抄</b><br>
+      <b>座艙學習</b><br>拖曳畫面（或按上方「前方／儀表板／左窗／右窗／控制台」）環顧面板；點數字標籤或按「學」打開學習清單，每個儀表都有一題小檢查，答對就打勾。飛行中打開學習卡會自動暫停。<br><br><b>紀念光柱</b><br>東邊城市中央有兩道紀念光柱，紀念 2001 年 9 月 11 日的罹難者。自由飛行路過附近會自動暫停，跳出悼念說明；太靠近光柱會被溫和地推開——請繞行、保持距離致意，那裡沒有可以撞擊的建築。<br><br><b>飛行小抄</b><br>
       · 起飛與失速速度依機型不同（萊特原型機約 21／17 節、軍刀機 89／66 節、輕航機 52／43 節、客機 101／74 節、戰鬥機 97／70 節，有襟翼的放下更低）。低於失速速度機頭會下墜、警報響起，這時推油門、低頭增速。<br>
       · 降落前放起落架與襟翼，對準跑道、下降率小於 3 米/秒最漂亮。萊特原型機沒有這兩樣，靠滑橇慢慢落在跑道或草地上，光圈也是低空短程版。<br>
       · 穿過金色光圈得分，連續快速穿越有連擊加成。
@@ -500,6 +532,36 @@
     </div>
     <button class="bigBtn primary" id="btnAgain"><span class="bt">↺ 再飛一次</span></button>
     <button class="bigBtn" id="btnToMenu2"><span class="bt">⌂ 回主選單</span></button>
+  </div>
+</div>
+
+<!-- MEMORIAL -->
+<div id="memorial" class="overlay" role="dialog" aria-label="紀念光柱悼念說明">
+  <div id="memorialCard">
+    <div class="memBeams" aria-hidden="true"><span></span><span></span></div>
+    <div class="memBase" aria-hidden="true"></div>
+    <div class="memKicker">TRIBUTE IN LIGHT · 紀念光柱</div>
+    <h2>2001 年 9 月 11 日</h2>
+    <p class="memSub">紐約 · 華盛頓特區近郊 · 賓夕法尼亞州</p>
+    <div class="memStats">
+      <div class="st"><div class="v">四架</div><div class="l">被劫持的客機</div></div>
+      <div class="st"><div class="v">約 2,977 人</div><div class="l">無辜罹難者</div></div>
+      <div class="st"><div class="v">兩道光</div><div class="l">每年 9/11 夜點亮</div></div>
+    </div>
+    <div class="memSec">
+      <h4>發生了什麼</h4>
+      <p>那天早上，四架載著乘客與機組員的民航客機被劫持。其中兩架撞擊紐約世界貿易中心雙塔，一架撞擊五角大廈，第四架在賓夕法尼亞州墜毀。雙塔在不久後倒塌。這不是一場意外空難，而是一次蓄意的恐怖攻擊——約 2,977 名無辜者罹難，他們是乘客、機組員、上班族，以及衝進現場的消防員、警察與救援人員；許多救援者在往後多年也因吸入粉塵而病逝。</p>
+    </div>
+    <div class="memSec">
+      <h4>為什麼是光柱</h4>
+      <p>每年 9 月 11 日晚間，紐約會在世貿遺址附近點亮兩道直射夜空的光柱，叫做「Tribute in Light（光之致敬）」。它們標示雙塔曾經站立的位置，不重建、不複製，只用光提醒人們：這裡曾經有人、曾經有生活。這張地圖上的兩道光柱就是向它致意——廣場上是兩座紀念水池，沒有可以撞擊的建築，路過時請保持距離。</p>
+    </div>
+    <div class="memSec">
+      <h4>它改變了飛行什麼</h4>
+      <p>那天之後，航空安全徹底改變：駕駛艙門加固並全程上鎖、乘客與行李安檢大幅加強、空域管制與飛行員應變訓練全面更新。你在這個遊戲座艙裡看到的上鎖艙門、無線電程序和應答機，都是那之後每一次飛行日常的一部分——也是為什麼今天的飛行員，從起飛前就把安全當成第一件事。</p>
+    </div>
+    <p class="memClose">路過時放慢一點、繞開光柱，就是致意。<br>願逝者安息。</p>
+    <button id="btnMemorialClose">繼續飛行</button>
   </div>
 </div>
 
@@ -5271,6 +5333,8 @@ function terrainH(x,z){
   var h=(hills+ridge)*flat*island;
   h+= (island-1)*26;                                            // sink below sea at edges
   h+= smoothstep(150,700,dRun)*6*flat;                          // gentle rise away from field
+  var dMem=Math.hypot(x-760,z+640);                             // memorial plaza clearing in the city
+  if(dMem<230)h=lerp(0,h,smoothstep(105,230,dMem));
   return h;
 }
 (function buildTerrain(){
@@ -5399,17 +5463,92 @@ var windsock=(function(){
   var m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),
       v=new THREE.Vector3(),s=new THREE.Vector3(),col=new THREE.Color();
   var palette=[0xe6ddcf,0xcfd8de,0xb9c9d4,0xe0cdb4,0xaebfc9,0xd9d2c4];
+  var placed=0;
   for(var i=0;i<N;i++){
     var gx=(i%15)-7,gz=Math.floor(i/15)-5;
     var x=760+gx*52+(hashNoise(i,3)-0.5)*26, z=-640+gz*52+(hashNoise(i,9)-0.5)*26;
+    if(Math.pow((x-760)/130,2)+Math.pow((z+640)/110,2)<1)continue;  // memorial plaza clearing
     var hgt=14+Math.pow(hashNoise(i,21),2)*95*(1-Math.min(1,Math.abs(gx)/8)*0.55);
     var w=20+hashNoise(i,5)*16;
     e.set(0,(hashNoise(i,8)-0.5)*0.25,0);q.setFromEuler(e);
     v.set(x,terrainH(x,z)+hgt/2-1,z);s.set(w,hgt,w);
-    m4.compose(v,q,s);inst.setMatrixAt(i,m4);
-    col.setHex(palette[i%palette.length]);inst.setColorAt(i,col);
+    m4.compose(v,q,s);inst.setMatrixAt(placed,m4);
+    col.setHex(palette[i%palette.length]);inst.setColorAt(placed,col);
+    placed++;
   }
+  inst.count=placed;
   inst.castShadow=true;scene.add(inst);
+})();
+
+/* ================= memorial: Tribute in Light =================
+   Two light beams over reflecting pools in the city — a place to pass
+   by and pay respects. There is nothing here to crash into: flying too
+   close gently turns the plane away (see memorialTick). */
+var MEMORIAL={x:760,z:-640};
+var memorialOpen=false,memorialArmed=true,memorialHinted=false,memorialWarnT=0;
+var memorialBeamMats=[],memorialLights=[],memorialLampMat=null;
+(function memorial(){
+  var grp=new THREE.Group();grp.position.set(MEMORIAL.x,0,MEMORIAL.z);scene.add(grp);
+  function add(mesh,x,y,z){mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;grp.add(mesh);return mesh}
+  var stone=new THREE.MeshStandardMaterial({color:0xb9c2c9,roughness:0.9});
+  var stoneLight=new THREE.MeshStandardMaterial({color:0xd3dade,roughness:0.85});
+  var stoneDark=new THREE.MeshStandardMaterial({color:0x4a565f,roughness:0.8});
+  var poolMat=new THREE.MeshStandardMaterial({color:0x0d2f47,roughness:0.15,metalness:0.35,emissive:0x1a4a6a,emissiveIntensity:0.55});
+  var plaza=add(new THREE.Mesh(new THREE.BoxGeometry(218,1,178),stone),0,0.5,0);
+  plaza.castShadow=false;
+  var inner=add(new THREE.Mesh(new THREE.BoxGeometry(198,0.35,158),stoneLight),0,1.08,0);
+  inner.castShadow=false;
+  var path=add(new THREE.Mesh(new THREE.BoxGeometry(218,0.14,11),stoneDark),0,1.3,0);
+  path.castShadow=false;
+  function beamMat(base){
+    var m=new THREE.ShaderMaterial({
+      transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+      uniforms:{uStrength:{value:base},uColor:{value:new THREE.Color(0xd6ecff)}},
+      vertexShader:"varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
+      fragmentShader:"uniform float uStrength;uniform vec3 uColor;varying vec2 vUv;"+
+        "void main(){float edge=pow(sin(3.14159*vUv.x),1.4);float vert=pow(1.0-vUv.y,1.25);"+
+        "gl_FragColor=vec4(uColor,edge*vert*uStrength);}"
+    });
+    memorialBeamMats.push({mat:m,base:base});
+    return m;
+  }
+  [-40,40].forEach(function(off){
+    add(new THREE.Mesh(new THREE.BoxGeometry(52,1.7,52),stoneDark),off,1.7,0);
+    var water=add(new THREE.Mesh(new THREE.BoxGeometry(45,0.5,45),poolMat),off,2.55,0);
+    water.castShadow=false;
+    [[0,-24.5,52,3],[0,24.5,52,3],[-24.5,0,3,46],[24.5,0,3,46]].forEach(function(r){
+      add(new THREE.Mesh(new THREE.BoxGeometry(r[2],1.05,r[3]),stoneLight),off+r[0],2.85,r[1]);
+    });
+    add(new THREE.Mesh(new THREE.BoxGeometry(11,0.9,11),stoneDark),off,2.8,0);
+    var outer=new THREE.Mesh(new THREE.BoxGeometry(34,950,34),beamMat(0.55));
+    outer.position.set(off,478,0);outer.renderOrder=5;grp.add(outer);
+    var core=new THREE.Mesh(new THREE.BoxGeometry(17,950,17),beamMat(0.85));
+    core.position.set(off,478,0);core.renderOrder=6;grp.add(core);
+    var light=new THREE.PointLight(0x9fd4ff,120,560,1.5);
+    light.position.set(off,64,0);grp.add(light);memorialLights.push(light);
+  });
+  /* lamps around the plaza */
+  memorialLampMat=new THREE.MeshStandardMaterial({color:0xfff6d8,emissive:0xffe9a8,emissiveIntensity:0.7});
+  var poleMat=new THREE.MeshStandardMaterial({color:0x5a666f,roughness:0.5,metalness:0.6});
+  [-96,-48,0,48,96].forEach(function(x){
+    [-78,78].forEach(function(z){
+      add(new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.28,7.5,8),poleMat),x,4.6,z);
+      var bulb=add(new THREE.Mesh(new THREE.SphereGeometry(0.62,10,8),memorialLampMat),x,8.6,z);
+      bulb.castShadow=false;
+    });
+  });
+  /* quiet trees at the corners + benches along the path */
+  var leafMat=new THREE.MeshStandardMaterial({color:0x3d7a3c,roughness:0.95});
+  var trunkMat=new THREE.MeshStandardMaterial({color:0x6b4a2f,roughness:1});
+  [[-94,-58],[-94,58],[94,-58],[94,58],[-94,0],[94,0]].forEach(function(p){
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.55,3.4,7),trunkMat),p[0],2.9,p[1]);
+    add(new THREE.Mesh(new THREE.ConeGeometry(3.1,8.5,8),leafMat),p[0],8.6,p[1]);
+  });
+  [-72,-24,24,72].forEach(function(x){
+    [-11,11].forEach(function(z){
+      add(new THREE.Mesh(new THREE.BoxGeometry(5.5,0.55,1.6),stoneDark),x,1.75,z);
+    });
+  });
 })();
 
 /* trees */
@@ -6454,6 +6593,14 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
       g.fillStyle=g.strokeStyle;g.font="800 16px Arial";
       g.fillText(String(i+1),q[0],q[1]);
     });
+    /* memorial light beams */
+    var mp=mapPt(MEMORIAL.x,MEMORIAL.z);
+    if(mp[0]>mx-40&&mp[0]<mx+mw+40&&mp[1]>my-40&&mp[1]<my+mh+40){
+      g.fillStyle="#bfe3ff";
+      g.fillRect(mp[0]-8,mp[1]-11,5,22);g.fillRect(mp[0]+3,mp[1]-11,5,22);
+      g.font="800 15px 'Noto Sans TC',Arial";g.textAlign="center";
+      g.fillText("紀念光柱",mp[0],mp[1]+26);
+    }
     /* own aircraft symbol */
     g.fillStyle="#ffd34d";g.strokeStyle="#23160a";g.lineWidth=2;
     g.beginPath();g.moveTo(mcx,mcy-17);g.lineTo(mcx+13,mcy+13);g.lineTo(mcx,mcy+6);
@@ -7562,11 +7709,11 @@ function setTimeOfDay(mode){
   timeMode=mode;
   var P={
     day:{top:0x3d8fd1,mid:0x9fd0ee,bot:0xe8f4fa,sun:0xfff3d0,fog:0xcfe6f5,hemi:0.95,sunI:2.6,exp:1.05,
-         sunPos:[320,420,180],edge:0.35,land:0,stars:0,sea:0x1d6f9e},
+         sunPos:[320,420,180],edge:0.35,land:0,stars:0,sea:0x1d6f9e,mem:0.48},
     dusk:{top:0x3a4a8c,mid:0xe88a5a,bot:0xf7c98a,sun:0xff9a3d,fog:0xe8b48f,hemi:0.55,sunI:2.1,exp:1.0,
-         sunPos:[-520,95,140],edge:1.6,land:60,stars:0.25,sea:0x2a5f86},
+         sunPos:[-520,95,140],edge:1.6,land:60,stars:0.25,sea:0x2a5f86,mem:1.5},
     night:{top:0x060d1f,mid:0x10233f,bot:0x1b3350,sun:0xcfe0ff,fog:0x0e1e33,hemi:0.32,sunI:0.85,exp:0.95,
-         sunPos:[-260,420,-320],edge:2.6,land:140,stars:1,sea:0x0d3350}
+         sunPos:[-260,420,-320],edge:2.6,land:140,stars:1,sea:0x0d3350,mem:2.1}
   }[mode];
   skyUni.top.value.setHex(P.top);skyUni.mid.value.setHex(P.mid);
   skyUni.bot.value.setHex(P.bot);skyUni.sunCol.value.setHex(P.sun);
@@ -7581,6 +7728,9 @@ function setTimeOfDay(mode){
   landingLight.intensity=curAC().noLandingLight?0:P.land;
   sea.material.color.setHex(P.sea);
   if(window.__stars)window.__stars.material.opacity=P.stars;
+  memorialBeamMats.forEach(function(o){o.mat.uniforms.uStrength.value=o.base*P.mem});
+  memorialLights.forEach(function(l){l.intensity=180*P.mem});
+  if(memorialLampMat)memorialLampMat.emissiveIntensity=0.35+P.mem*0.9;
 }
 
 /* ================= audio (synthesized) ================= */
@@ -7645,6 +7795,7 @@ function resetFlight(){
     shake:0,touchdownVs:0
   };
   rings.forEach(function(r){r.done=false});
+  memorialArmed=true;memorialHinted=false;
   updateRingColors();
   plane.position.copy(S.pos);
   plane.rotation.set(0,0,0);
@@ -8038,6 +8189,10 @@ window.addEventListener("keydown",function(e){
   if([" ","arrowup","arrowdown","arrowleft","arrowright"].indexOf(k)>=0)e.preventDefault();
   if(e.repeat)return;
   keys[k]=true;initAudio();
+  if(memorialOpen){
+    if(k==="escape"||k==="enter")closeMemorial();
+    return;
+  }
   if(mode==="menu")return;
   if(k==="escape"&&lessonOpen){closeLesson();return}
   if(camMode===1&&k>="1"&&k<="8"){openLesson(parseInt(k,10)-1,true);return}
@@ -8238,6 +8393,57 @@ function checkRings(){
 }
 function setObjective(main,sub){
   $("objMain").textContent=main;$("objSub").textContent=sub||"";
+}
+
+/* ================= memorial fly-by ================= */
+function openMemorial(fromMenu){
+  memorialOpen=true;
+  $("btnMemorialClose").textContent=fromMenu?"關閉":"繼續飛行";
+  $("memorial").classList.add("on");
+  $("memorialCard").scrollTop=0;
+  if(engGain)engGain.gain.value=0;
+  if(windGain)windGain.gain.value=0;
+}
+function closeMemorial(){
+  if(!memorialOpen)return;
+  memorialOpen=false;
+  $("memorial").classList.remove("on");
+  if(mode==="free"||mode==="tutorial")toast("願逝者安息 · 繼續飛行",2400);
+}
+$("btnMemorialClose").addEventListener("click",function(){initAudio();closeMemorial()});
+$("btnMemorialMenu").addEventListener("click",function(){initAudio();openMemorial(true)});
+function memorialTick(dt){
+  if(!S||S.grounded||S.crashed)return;
+  var dx=S.pos.x-MEMORIAL.x,dz=S.pos.z-MEMORIAL.z;
+  var dist=Math.hypot(dx,dz);
+  if(dist>780)memorialArmed=true;
+  if(mode==="free"&&!memorialHinted&&S.flightTime>6&&dist<1150&&dist>=430){
+    memorialHinted=true;
+    toast("附近有紀念光柱 · 路過時會停下來致意",3400);
+  }
+  /* keep a respectful distance from the beams themselves: steer away
+     gently, and never let the plane enter the light columns */
+  [-40,40].forEach(function(off){
+    var bx=S.pos.x-(MEMORIAL.x+off),bz=S.pos.z-MEMORIAL.z;
+    var bd=Math.hypot(bx,bz);
+    if(bd<98&&S.pos.y<985){
+      var away=Math.atan2(bx,-bz);
+      S.heading+=angDiff(away,S.heading)*Math.min(1,dt*1.15);
+      if(bd<54&&bd>0.01){
+        S.pos.x=MEMORIAL.x+off+bx/bd*54;
+        S.pos.z=MEMORIAL.z+bz/bd*54;
+        plane.position.copy(S.pos);
+      }
+      if(elapsed>memorialWarnT){
+        memorialWarnT=elapsed+7;
+        toast("紀念空域 · 請保持距離，繞行致意",3200);
+      }
+    }
+  });
+  if(mode==="free"&&memorialArmed&&dist<430&&S.pos.y<620){
+    memorialArmed=false;
+    openMemorial(false);
+  }
 }
 
 /* ================= physics ================= */
@@ -8488,6 +8694,7 @@ $("tutSkipStep").addEventListener("click",function(){
 /* ================= game flow ================= */
 function startFlight(withTutorial){
   initAudio();
+  closeMemorial();
   resetFlight();
   paused=false;helpOpen=false;
   $("menu").classList.remove("on");
@@ -8513,6 +8720,7 @@ function startFlight(withTutorial){
 }
 function startLearn(){
   initAudio();
+  closeMemorial();
   resetFlight();
   paused=false;helpOpen=false;
   mode="learn";camMode=1;cockpitFov=70;
@@ -8537,6 +8745,7 @@ function restartFlight(){
 }
 function finishFlight(success,reason){
   if(mode==="menu")return;
+  closeMemorial();
   closeLesson();
   mode="ended";syncViewUI();
   $("endTitle").textContent=success?"🏆 任務完成！":"飛行結束";
@@ -8563,7 +8772,7 @@ function togglePause(){
   if(paused)showCard("pauseCard");else hideCards();
 }
 function toMenu(){
-  mode="menu";paused=false;hideCards();closeLesson();
+  mode="menu";paused=false;hideCards();closeLesson();closeMemorial();
   $("lessonList").classList.remove("on");
   $("lookHint").classList.remove("on");
   $("hud").classList.remove("on");
@@ -8688,12 +8897,13 @@ function frame(){
   try{
     var dt=Math.min(clock.getDelta(),0.05);
     elapsed+=dt;
-    var flying=(mode==="tutorial"||mode==="free")&&!paused&&!helpOpen&&!lessonOpen&&S&&!S.crashed;
+    var flying=(mode==="tutorial"||mode==="free")&&!paused&&!helpOpen&&!lessonOpen&&!memorialOpen&&S&&!S.crashed;
     if(flying){
       acc+=dt;
       var step=1/120,guard=0;
       while(acc>=step&&guard++<10){stepPhysics(step);acc-=step}
       if(guard>=10)acc=0;
+      memorialTick(dt);
       updateHUD();
     }
     if(mode==="learn"&&!paused&&!helpOpen&&S){
@@ -8704,7 +8914,7 @@ function frame(){
       S.brake=!!keys[" "]||brakeHeld;
       updateHUD();
     }
-    if(camMode===1&&mode!=="menu"&&!lessonOpen&&!paused){
+    if(camMode===1&&mode!=="menu"&&!lessonOpen&&!memorialOpen&&!paused){
       var lookRate=dt*1.7,lookMoved=false;
       if(keys["j"]){lookYawT=clamp(lookYawT-lookRate,-2,2);lookMoved=true}
       if(keys["l"]){lookYawT=clamp(lookYawT+lookRate,-2,2);lookMoved=true}
@@ -8747,12 +8957,12 @@ function frame(){
     }
     /* engine + wind audio */
     if(AC&&engGain){
-      var thr=(mode==="menu"||!S)?0:S.throttle; /* learn mode: engine responds on the ground */
+      var thr=(mode==="menu"||!S||memorialOpen)?0:S.throttle; /* learn mode: engine responds on the ground; memorial: silence */
       var sp=S?S.speed:0;
       engOsc.frequency.value=curAC().sound[0]+thr*curAC().sound[1];
       engOsc2.frequency.value=(curAC().sound[0]+thr*curAC().sound[1])/2;
       engGain.gain.value=muted?0:(0.015+thr*0.075);
-      windGain.gain.value=muted?0:clamp(sp/curAC().maxSpeed,0,1)*0.11;
+      windGain.gain.value=(muted||memorialOpen)?0:clamp(sp/curAC().maxSpeed,0,1)*0.11;
       windFilter.frequency.value=380+sp*9;
     }
     updateCamera(dt,elapsed);
