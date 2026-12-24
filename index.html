@@ -82,6 +82,7 @@
   #actBtns{position:absolute;right:100px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 26px);display:flex;flex-direction:column;gap:8px;pointer-events:auto}
   .actBtn{min-width:64px;height:44px;padding:0 10px;border-radius:10px;border:1px solid rgba(140,200,235,.4);background:rgba(8,20,32,.6);color:#eaf4fb;font-size:13px;font-weight:700;backdrop-filter:blur(6px)}
   .actBtn.on{background:rgba(46,158,98,.8);border-color:#7ee2a8}
+  .actBtn.disabled{opacity:.42}
   .actBtn:active{background:rgba(46,110,160,.8)}
   #rudderBtns{position:absolute;left:170px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 26px);display:flex;gap:8px;pointer-events:auto}
   .rudBtn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(140,200,235,.4);background:rgba(8,20,32,.55);color:#eaf4fb;font-size:18px}
@@ -111,7 +112,7 @@
   .overlay{position:fixed;inset:0;z-index:10;display:none}
   .overlay.on{display:block}
   #menu{background:linear-gradient(100deg,rgba(5,15,26,.78) 0%,rgba(5,15,26,.45) 46%,rgba(5,15,26,0) 75%)}
-  #menuPanel{position:absolute;left:max(20px,4vw);top:50%;transform:translateY(-50%);width:min(430px,calc(100vw - 40px));max-height:94dvh;overflow-y:auto;padding:6px 2px;scrollbar-width:none}
+  #menuPanel{position:absolute;left:max(20px,4vw);top:50%;transform:translateY(-50%);width:min(580px,calc(100vw - 40px));max-height:94dvh;overflow-y:auto;padding:6px 2px;scrollbar-width:none}
   #menuPanel::-webkit-scrollbar{display:none}
   .kicker{font-size:12px;letter-spacing:.34em;color:#ffd34d;font-weight:800}
   #menu h1{font-size:clamp(34px,7vw,54px);margin:6px 0 4px;font-weight:900;line-height:1.12;text-shadow:0 3px 18px rgba(0,0,0,.6)}
@@ -126,9 +127,10 @@
   .seg{flex:1;height:40px;border-radius:10px;border:1px solid rgba(140,200,235,.4);background:rgba(10,28,44,.7);color:#cfe8f7;font-size:14px;font-weight:700}
   .seg.on{background:#2e6ea0;color:#fff;border-color:#8fd3f4}
   .segLabel{font-size:11px;letter-spacing:.18em;color:#8fd3f4;margin-bottom:5px}
-  #acRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:8px}
-  .acCard{padding:9px 8px 8px;border-radius:12px;border:1px solid rgba(140,200,235,.4);background:rgba(10,28,44,.72);color:#eaf4fb;text-align:center;backdrop-filter:blur(8px)}
+  #acRow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}
+  .acCard{flex:1 1 0;min-width:98px;padding:9px 8px 8px;border-radius:12px;border:1px solid rgba(140,200,235,.4);background:rgba(10,28,44,.72);color:#eaf4fb;text-align:center;backdrop-filter:blur(8px)}
   .acCard svg{display:block;margin:0 auto 4px}
+  .acCard .acYear{font-size:10px;font-weight:900;letter-spacing:.14em;color:#ffd34d;margin-bottom:2px}
   .acCard .acName{font-size:15px;font-weight:900;line-height:1.2}
   .acCard .acRole{font-size:11px;color:#9fd0ee;margin:1px 0 5px}
   .acCard .acSpec{font-size:10.5px;line-height:1.55;color:#c7dcea}
@@ -136,8 +138,8 @@
   .acCard.on .acRole{color:#ffd9a0}
   .acCard:active{transform:translateY(1px)}
   #acDetail{font-size:12.5px;line-height:1.6;color:#ffe9a8;background:rgba(10,28,44,.66);border:1px solid rgba(255,211,77,.35);border-radius:10px;padding:8px 11px;margin-bottom:12px}
-  .acSegRow{display:flex;gap:6px;margin:4px 0 10px}
-  .acSeg{flex:1;height:40px;border-radius:10px;border:1px solid rgba(140,200,235,.4);background:rgba(20,44,66,.8);color:#cfe8f7;font-size:14px;font-weight:800}
+  .acSegRow{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+  .acSeg{flex:1 1 30%;height:40px;border-radius:10px;border:1px solid rgba(140,200,235,.4);background:rgba(20,44,66,.8);color:#cfe8f7;font-size:13.5px;font-weight:800}
   .acSeg.on{background:#f5a623;color:#23160a;border-color:#ffd34d}
   #keysBox{display:none;padding:12px 14px;font-size:13px;line-height:1.9;color:#d8ecf8;margin-bottom:10px}
   #keysBox.on{display:block}
@@ -245,7 +247,7 @@
     .bigBtn{min-height:50px;padding:9px 14px;margin-bottom:8px}
     .bigBtn .bt{font-size:16px}
     .seg{height:36px}
-    .acCard{padding:7px 4px 6px}
+    .acCard{padding:7px 4px 6px;min-width:30%}
     .acCard .acName{font-size:13.5px}
     .acCard .acSpec{font-size:10px}
     #acDetail{font-size:11.5px;padding:7px 9px;margin-bottom:9px}
@@ -370,8 +372,8 @@
 <div id="lessonList" class="plate" role="dialog" aria-label="儀表學習清單">
   <div id="lessonHead"><span id="lessonNo">座艙學習清單</span>
     <button class="cardClose" id="lessonListClose" aria-label="關閉清單">✕</button></div>
-  <h3>先認識這 8 個就夠了</h3>
-  <p class="listFoot">真實飛機的面板還有更多開關與系統，這裡先挑最常用、最值得先懂的。點任一項，鏡頭會轉過去並打開說明。</p>
+  <h3 id="learnTitle">先認識這 8 個就夠了</h3>
+  <p class="listFoot" id="learnIntro">真實飛機的面板還有更多開關與系統，這裡先挑最常用、最值得先懂的。點任一項，鏡頭會轉過去並打開說明。</p>
   <div id="lessonItems"></div>
   <p class="listFoot">這是入門認識用的簡化面板，不同機型的儀表位置與讀法會不一樣，不能取代正式飛行訓練。</p>
 </div>
@@ -380,25 +382,40 @@
 <!-- MENU -->
 <div id="menu" class="overlay on">
   <div id="menuPanel">
-    <div class="kicker">FLIGHT SCHOOL · 飛行學校</div>
-    <h1>坐進駕駛座<br>認識飛機儀表</h1>
-    <p class="sub">先選一架飛機，再坐進第一人稱座艙：拖曳環顧面板，點數字標籤認識 8 個常用儀表，親手推油門起飛、穿越光圈、降落回跑道。</p>
-    <div class="segLabel">選擇機型 AIRCRAFT</div>
+    <div class="kicker">1903 → TODAY · FLIGHT SCHOOL</div>
+    <h1>從萊特兄弟<br>飛到現代座艙</h1>
+    <p class="sub">五台飛機排成一條航空史：1903 年趴在木布雙翼上、1949 年鼻頭進氣的軍刀機，再到現代玻璃座艙。先選一台，坐進第一人稱認識儀表，親手起飛、穿越光圈、降落回跑道。</p>
+    <div class="segLabel">選擇機型 AIRCRAFT · 由舊到新</div>
     <div id="acRow">
+      <button class="acCard" data-ac="wright" aria-label="選擇萊特原型機">
+        <div class="acYear">1903</div>
+        <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><g fill="#e8dfc8" stroke="#8a6a42" stroke-width="1.4"><rect x="17" y="3" width="20" height="4"/><rect x="3" y="14" width="48" height="6"/><rect x="6" y="22" width="42" height="4"/><path d="M22 26 L20 36 M32 26 L34 36" stroke-width="1.6"/><rect x="17" y="34" width="5" height="4"/><rect x="32" y="34" width="5" height="4"/></g></svg>
+        <div class="acName">萊特原型機</div><div class="acRole">木布雙翼·無座艙</div>
+        <div class="acSpec">起飛約 21 節<br>最高約 33 節<br>操控：慢而鈍</div>
+      </button>
+      <button class="acCard" data-ac="sabre" aria-label="選擇軍刀機">
+        <div class="acYear">1949</div>
+        <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><path d="M27 2 L30 9 L31 15 L50 26 L50 30 L31 25 L30 32 L37 36 L37 39 L27 37 L17 39 L17 36 L24 32 L23 25 L4 30 L4 26 L23 15 L24 9 Z" fill="#c8d2d9" stroke="#5d6f7c" stroke-width="1.6"/><circle cx="27" cy="7" r="3.4" fill="#14181c" stroke="#f5c542" stroke-width="1.6"/></svg>
+        <div class="acName">軍刀機</div><div class="acRole">鼻頭進氣噴射</div>
+        <div class="acSpec">起飛約 89 節<br>最高約 335 節<br>操控：類比機械感</div>
+      </button>
       <button class="acCard on" data-ac="light" aria-label="選擇輕航機">
+        <div class="acYear">今日</div>
         <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><path d="M27 2 L30 12 L50 14 L50 18 L30 19 L30 31 L37 35 L37 38 L27 36 L17 38 L17 35 L24 31 L24 19 L4 18 L4 14 L24 12 Z" fill="#f4f7f9" stroke="#d23b2e" stroke-width="1.6"/></svg>
-        <div class="acName">輕航機</div><div class="acRole">教練機 · 螺旋槳</div>
+        <div class="acName">輕航機</div><div class="acRole">教練機·玻璃座艙</div>
         <div class="acSpec">起飛約 52 節<br>最高約 155 節<br>操控：溫和好上手</div>
       </button>
-      <button class="acCard" data-ac="fighter" aria-label="選擇戰鬥機">
-        <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><path d="M27 1 L30 10 L33 16 L51 27 L51 31 L34 28 L33 34 L38 38 L35 39 L27 37 L19 39 L16 38 L21 34 L20 28 L3 31 L3 27 L21 16 L24 10 Z" fill="#8fa3b0" stroke="#3d4c58" stroke-width="1.6"/></svg>
-        <div class="acName">戰鬥機</div><div class="acRole">噴射機 · 後燃器</div>
-        <div class="acSpec">起飛約 97 節<br>最高約 486 節<br>操控：靈活、加速猛</div>
-      </button>
       <button class="acCard" data-ac="airliner" aria-label="選擇客機">
+        <div class="acYear">今日</div>
         <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><path d="M27 1 L30 8 L31 15 L52 25 L52 29 L31 24 L30 32 L38 36 L38 39 L27 37 L16 39 L16 36 L24 32 L23 24 L2 29 L2 25 L23 15 L24 8 Z" fill="#eef3f7" stroke="#1f5fa8" stroke-width="1.6"/><circle cx="17" cy="23" r="2.6" fill="#1f5fa8"/><circle cx="37" cy="23" r="2.6" fill="#1f5fa8"/></svg>
-        <div class="acName">客機</div><div class="acRole">雙引擎 · 載客</div>
-        <div class="acSpec">起飛約 101 節<br>最高約 320 節<br>操控：穩重、慣性大</div>
+        <div class="acName">客機</div><div class="acRole">雙引擎·玻璃座艙</div>
+        <div class="acSpec">起飛約 101 節<br>最高約 320 節<br>操控：穩重慣性大</div>
+      </button>
+      <button class="acCard" data-ac="fighter" aria-label="選擇戰鬥機">
+        <div class="acYear">今日</div>
+        <svg width="54" height="40" viewBox="0 0 54 40" aria-hidden="true"><path d="M27 1 L30 10 L33 16 L51 27 L51 31 L34 28 L33 34 L38 38 L35 39 L27 37 L19 39 L16 38 L21 34 L20 28 L3 31 L3 27 L21 16 L24 10 Z" fill="#8fa3b0" stroke="#3d4c58" stroke-width="1.6"/></svg>
+        <div class="acName">戰鬥機</div><div class="acRole">HUD·後燃器</div>
+        <div class="acSpec">起飛約 97 節<br>最高約 486 節<br>操控：靈活加速猛</div>
       </button>
     </div>
     <div id="acDetail"></div>
@@ -412,7 +429,7 @@
     </button>
     <button class="bigBtn" id="btnSkip">
       <span style="font-size:24px">➤</span>
-      <span><span class="bt">自由飛行挑戰</span><div class="bs">穿越全部金色光圈，再穩穩降回跑道</div></span>
+      <span><span class="bt">自由飛行挑戰</span><div class="bs">穿越全部金色光圈（萊特原型機是低空短程版），再穩穩降落</div></span>
     </button>
     <div class="segLabel">飛行時段</div>
     <div class="segRow" id="timeSeg">
@@ -445,9 +462,11 @@
     <button class="bigBtn" id="btnToMenu1"><span class="bt">⌂ 回主選單</span></button>
     <div class="segLabel" style="text-align:left;margin-top:8px">換一架飛機（回到跑道重新開始）</div>
     <div class="acSegRow">
+      <button class="acSeg" data-ac-pause="wright">1903 萊特原型機</button>
+      <button class="acSeg" data-ac-pause="sabre">1949 軍刀機</button>
       <button class="acSeg on" data-ac-pause="light">輕航機</button>
-      <button class="acSeg" data-ac-pause="fighter">戰鬥機</button>
       <button class="acSeg" data-ac-pause="airliner">客機</button>
+      <button class="acSeg" data-ac-pause="fighter">戰鬥機</button>
     </div>
     <div class="segLabel" style="text-align:left;margin-top:8px">俯仰方向</div>
     <div class="segRow">
@@ -465,8 +484,8 @@
       <b>觸控</b><br>
       左下駕駛桿：上下俯仰、左右傾斜。右側滑桿：油門。右下按鈕：襟翼 / 起落架 / 煞車（按住）。<br><br>
       <b>座艙學習</b><br>拖曳畫面（或按上方「前方／儀表板／左窗／右窗／控制台」）環顧面板；點數字標籤或按「學」打開學習清單，每個儀表都有一題小檢查，答對就打勾。飛行中打開學習卡會自動暫停。<br><br><b>飛行小抄</b><br>
-      · 起飛與失速速度依機型不同（輕航機約 52／43 節、客機約 101／74 節、戰鬥機約 97／70 節，放襟翼都更低）。低於失速速度機頭會下墜、警報響起，這時推油門、低頭增速。<br>
-      · 降落前放起落架與襟翼，對準跑道、下降率小於 3 米/秒最漂亮。<br>
+      · 起飛與失速速度依機型不同（萊特原型機約 21／17 節、軍刀機 89／66 節、輕航機 52／43 節、客機 101／74 節、戰鬥機 97／70 節，有襟翼的放下更低）。低於失速速度機頭會下墜、警報響起，這時推油門、低頭增速。<br>
+      · 降落前放起落架與襟翼，對準跑道、下降率小於 3 米/秒最漂亮。萊特原型機沒有這兩樣，靠滑橇慢慢落在跑道或草地上，光圈也是低空短程版。<br>
       · 穿過金色光圈得分，連續快速穿越有連擊加成。
     </p>
     <button class="bigBtn primary" id="btnHelpClose"><span class="bt">知道了</span></button>
@@ -5187,7 +5206,7 @@ var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduc
 
 /* ================= renderer / scene ================= */
 var renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
 renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFShadowMap;
@@ -5198,6 +5217,7 @@ $("scene").appendChild(renderer.domElement);
 
 var scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0xcfe6f5,900,5200);
+
 var camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,0.1,12000);
 camera.position.set(26,10,470);
 
@@ -5656,26 +5676,54 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
   }
   /* ----- panel face texture (labels, placards, switch row) ----- */
   var PANEL={w:1.78,h:0.98,cx:0,cy:0.27,z:-1.50};
-  var panelTitle="飛行學校 TRAINER",engLabel="RPM 發動機";
+  var panelTitle="飛行學校 TRAINER",engLabel="RPM 發動機",panelEra="modern";
   function drawPanel(g,W,H){
     var grad=g.createLinearGradient(0,0,0,H);
-    grad.addColorStop(0,"#343a40");grad.addColorStop(1,"#22262b");
+    if(panelEra==="analog"){grad.addColorStop(0,"#454b3e");grad.addColorStop(1,"#2e332a")}
+    else{grad.addColorStop(0,"#2c3540");grad.addColorStop(1,"#1b2129")}
     g.fillStyle=grad;g.fillRect(0,0,W,H);
+    /* fine brushed-metal streaks + panel seams */
+    for(var i=0;i<260;i++){
+      g.fillStyle="rgba(255,255,255,"+(Math.random()*0.035)+")";
+      g.fillRect(Math.random()*W,Math.random()*H,26+Math.random()*70,1);
+    }
     g.strokeStyle="rgba(255,255,255,.14)";g.lineWidth=2;
     g.strokeRect(14,14,W-28,H-28);
+    g.strokeStyle="rgba(0,0,0,.35)";
+    g.beginPath();g.moveTo(W*0.565,16);g.lineTo(W*0.565,H-16);g.stroke();
     function px(x){return (x/PANEL.w+0.5)*W}
     function py(y){return (0.5-(y-PANEL.cy)/PANEL.h)*H}
     g.textAlign="center";
-    var labels=[[-0.62,0.335,"AIRSPEED 空速"],[-0.33,0.335,"ATTITUDE 姿態"],[-0.04,0.335,"ALTITUDE 高度"],
-      [-0.62,0.015,"TURN 轉彎"],[-0.33,0.015,"HEADING 航向"],[-0.04,0.015,"VERT SPEED 垂直"],
-      [0.62,0.335,engLabel],[0.62,0.015,"FLAP / GEAR 襟翼·起落架"]];
-    g.font="700 21px 'Noto Sans TC',sans-serif";g.fillStyle="#d7e6f0";
-    labels.forEach(function(L){g.fillText(L[2],px(L[0]),py(L[1]))});
-    g.font="800 24px 'Noto Sans TC',sans-serif";g.fillStyle="#ffd34d";
-    g.fillText(panelTitle,px(0.30),py(0.705));
-    g.font="700 17px 'Noto Sans TC',sans-serif";g.fillStyle="#ff9a8a";
-    g.fillText("STALL 失速",px(-0.62),py(0.705));
-    g.fillStyle="#ffd9a0";g.fillText("GEAR 起落架",px(-0.30),py(0.705));
+    if(panelEra==="analog"){
+      var labels=[[-0.62,0.335,"AIRSPEED 空速"],[-0.33,0.335,"ATTITUDE 姿態"],[-0.04,0.335,"ALTITUDE 高度"],
+        [-0.62,0.015,"TURN 轉彎"],[-0.33,0.015,"HEADING 航向"],[-0.04,0.015,"VERT SPEED 垂直"],
+        [0.62,0.335,engLabel],[0.62,0.015,"FLAP / GEAR 襟翼·起落架"]];
+      g.font="700 21px 'Noto Sans TC',sans-serif";g.fillStyle="#e6e2cf";
+      labels.forEach(function(L){g.fillText(L[2],px(L[0]),py(L[1]))});
+      g.font="800 24px 'Noto Sans TC',sans-serif";g.fillStyle="#ffd34d";
+      g.fillText(panelTitle,px(0.30),py(0.705));
+      g.font="700 17px 'Noto Sans TC',sans-serif";g.fillStyle="#ff9a8a";
+      g.fillText("STALL 失速",px(-0.62),py(0.705));
+      g.fillStyle="#ffd9a0";g.fillText("GEAR 起落架",px(-0.30),py(0.705));
+      /* rivets around the analog panel + ejection placard */
+      g.fillStyle="rgba(230,226,207,.55)";
+      for(var rx=40;rx<W-30;rx+=52){[30,H-30].forEach(function(ry){
+        g.beginPath();g.arc(rx,ry,4,0,7);g.fill();});}
+      g.fillStyle="#7a1d14";g.fillRect(px(0.47),py(-0.135),px(0.80)-px(0.47),34);
+      g.fillStyle="#ffe3de";g.font="800 19px 'Noto Sans TC',sans-serif";
+      g.fillText("彈射座椅 EJECTION",px(0.635),py(-0.185));
+    }else{
+      g.font="800 20px 'Noto Sans TC',sans-serif";g.fillStyle="#8fd3f4";
+      g.fillText("PFD 主飛行顯示",px(-0.52),py(0.135));
+      g.fillText("MFD 多功能顯示",px(0.18),py(0.135));
+      g.font="700 19px 'Noto Sans TC',sans-serif";g.fillStyle="#d7e6f0";
+      g.fillText(engLabel,px(0.62),py(0.335));
+      g.fillText("FLAP / GEAR 襟翼·起落架",px(0.62),py(0.015));
+      g.font="800 19px 'Noto Sans TC',sans-serif";g.fillStyle="#ffd34d";
+      g.fillText(panelTitle,px(0.62),py(0.715));
+      g.font="700 15px 'Noto Sans TC',sans-serif";g.fillStyle="#7d99ad";
+      g.fillText("GLASS COCKPIT",px(0.62),py(-0.185));
+    }
     var sw=["MASTER","BEACON","NAV","LAND","PITOT HEAT"];
     g.font="700 16px 'Noto Sans TC',sans-serif";g.fillStyle="#a9c8dc";
     sw.forEach(function(s,i){g.fillText(s,px(-0.62+i*0.24),py(-0.185))});
@@ -5720,9 +5768,10 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
     g.textAlign="center";g.textBaseline="middle";
     g.fillText(txt,128+Math.sin(a)*r,128-Math.cos(a)*r);
   }
+  var gaugeGrps=[];
   function makeGauge(x,y,faceTex,radius){
     var r=radius||0.128;
-    var grp=new THREE.Group();grp.position.set(x,y,PANEL.z+0.035);
+    var grp=new THREE.Group();grp.position.set(x,y,PANEL.z+0.035);gaugeGrps.push(grp);
     var bezel=new THREE.Mesh(new THREE.TorusGeometry(r+0.008,0.017,10,36),
       new THREE.MeshStandardMaterial({color:0x111417,roughness:0.5,metalness:0.4}));
     grp.add(bezel);
@@ -5746,7 +5795,7 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
     grp.add(pivot);return pivot;
   }
   var G={};
-  var gaugeSpec={asiMax:160,asiWhite:[35,85],asiGreen:[45,130],engine:"rpm"};
+  var gaugeSpec={asiMax:160,asiWhite:[35,85],asiGreen:[45,130],engine:"rpm",era:"modern",stallKt:43,liftKt:52};
   /* airspeed (face redrawn per aircraft: light 160kt / airliner 380kt / fighter 560kt) */
   var asiFace;
   function drawAsi(){
@@ -5885,7 +5934,7 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
     var mini=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.011,0.005),
       new THREE.MeshBasicMaterial({color:0xffb340,toneMapped:false}));
     mini.position.z=0.02;grp.add(mini);
-    cockpitGroup.add(grp);
+    cockpitGroup.add(grp);gaugeGrps.push(grp);
   })();
   /* vertical speed */
   (function(){
@@ -5977,7 +6026,8 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
     }
     stallLightMat=warnLamp(-0.62);gearWarnMat=warnLamp(-0.30);
   })();
-  /* radio stack */
+  /* radio stack (analog-era dressing; modern aircraft show COM on the MFD) */
+  var radioParts=[];
   (function(){
     var rt=canvasTex(256,430,function(g,W,H){
       g.fillStyle="#14181c";g.fillRect(0,0,W,H);
@@ -5996,14 +6046,16 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
       g.fillText("跟塔台說話就靠它",W/2,408);
     });
     var stack=box(0.30,0.52,0.07,darkMat,0.28,0.36,PANEL.z+0.01);
+    radioParts.push(stack);
     var face=new THREE.Mesh(new THREE.PlaneGeometry(0.28,0.50),
       new THREE.MeshBasicMaterial({map:rt.tex,toneMapped:false}));
     face.position.set(0.28,0.36,PANEL.z+0.05);cockpitGroup.add(face);
+    radioParts.push(face);
     faceMats.push(face.material);
     [-0.09,0.09].forEach(function(dx){
       var knob=new THREE.Mesh(new THREE.CylinderGeometry(0.026,0.026,0.035,16),metalMat);
       knob.rotation.x=Math.PI/2;knob.position.set(0.28+dx,0.045,PANEL.z+0.05);
-      cockpitGroup.add(knob);
+      cockpitGroup.add(knob);radioParts.push(knob);
     });
   })();
   /* switch row */
@@ -6031,6 +6083,7 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
   })();
   /* ----- per-aircraft cockpit dressing ----- */
   var hudGroup=new THREE.Group();hudGroup.visible=false;cockpitGroup.add(hudGroup);
+  var hudDraw=null;
   (function(){ /* fighter HUD glass on the glareshield */
     var glass=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.30),
       new THREE.MeshBasicMaterial({color:0x7dffb0,transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}));
@@ -6040,13 +6093,56 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
       var post=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.36,0.03),frameM);
       post.position.set(p[0],p[1],-1.34);post.rotation.x=-0.22;hudGroup.add(post);
     });
-    var symb=new THREE.MeshBasicMaterial({color:0x53ff8a,toneMapped:false,transparent:true,opacity:0.9});
-    var ring=new THREE.Mesh(new THREE.TorusGeometry(0.055,0.004,6,28),symb);
-    ring.position.set(-0.33,1.04,-1.325);ring.rotation.x=-0.22;hudGroup.add(ring);
-    [-1,1].forEach(function(s){
-      var bar=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.006,0.004),symb);
-      bar.position.set(-0.33+s*0.115,1.04,-1.325);bar.rotation.x=-0.22;hudGroup.add(bar);
-    });
+    /* live HUD symbology on a transparent canvas: pitch ladder, velocity vector, tapes */
+    var hudCanvas=document.createElement("canvas");hudCanvas.width=384;hudCanvas.height=336;
+    var hudTex=new THREE.CanvasTexture(hudCanvas);hudTex.colorSpace=THREE.SRGBColorSpace;
+    var symbPlane=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.30),
+      new THREE.MeshBasicMaterial({map:hudTex,transparent:true,toneMapped:false,depthWrite:false,side:THREE.DoubleSide}));
+    symbPlane.position.set(-0.33,1.02,-1.325);symbPlane.rotation.x=-0.22;hudGroup.add(symbPlane);
+    hudDraw=function(){
+      if(!S)return;
+      var g=hudCanvas.getContext("2d"),W=384,H=336,cx=W/2,cy=H/2+8;
+      g.clearRect(0,0,W,H);
+      g.strokeStyle="#53ff8a";g.fillStyle="#53ff8a";g.lineWidth=3;
+      g.font="800 24px Arial";g.textAlign="center";g.textBaseline="middle";
+      g.shadowColor="rgba(83,255,138,.8)";g.shadowBlur=7;
+      /* heading tape */
+      var hd=headingDeg();
+      for(var d=-30;d<=30;d+=10){
+        var deg=((Math.round((hd+d)/10)*10)%360+360)%360;
+        var x=cx+angDiff(deg*DEG,hd*DEG)*RAD*3.4;
+        if(x<26||x>W-26)continue;
+        g.beginPath();g.moveTo(x,26);g.lineTo(x,40);g.stroke();
+        var names={0:"N",90:"E",180:"S",270:"W"};
+        g.fillText(names[deg]||String(deg/10),x,16);
+      }
+      g.beginPath();g.moveTo(cx-8,44);g.lineTo(cx+8,44);g.lineTo(cx,56);g.closePath();g.fill();
+      /* pitch ladder */
+      g.save();g.translate(cx,cy);g.rotate(-S.roll);
+      var poff=S.pitch*RAD*4.6;
+      [-20,-10,0,10,20].forEach(function(pd){
+        var y=poff-pd*4.6;if(Math.abs(y)>118)return;
+        var w=pd===0?118:74;
+        g.beginPath();
+        g.moveTo(-w,y);g.lineTo(-34,y);g.moveTo(34,y);g.lineTo(w,y);g.stroke();
+        if(pd!==0){g.fillText(String(Math.abs(pd)),-w-20,y);g.fillText(String(Math.abs(pd)),w+20,y)}
+      });
+      g.restore();
+      /* fixed aircraft symbol + velocity vector */
+      g.beginPath();g.arc(cx,cy,17,0,7);g.stroke();
+      g.beginPath();g.moveTo(cx-58,cy);g.lineTo(cx-20,cy);g.moveTo(cx+20,cy);g.lineTo(cx+58,cy);
+      g.moveTo(cx,cy-30);g.lineTo(cx,cy-20);g.stroke();
+      /* speed / altitude boxes */
+      g.font="800 27px Arial";
+      g.strokeRect(8,cy-24,86,48);g.fillText(String(Math.round(S.speed*1.944)),51,cy);
+      g.strokeRect(W-94,cy-24,86,48);
+      g.fillText(String(Math.round(Math.max(0,S.pos.y-GEAR_H)*3.281)),W-51,cy);
+      g.font="700 17px Arial";
+      g.fillText("KT",51,cy+40);g.fillText("FT",W-51,cy+40);
+      if(S.stall&&!S.grounded){g.fillStyle="#ff5a4e";g.font="900 30px Arial";g.fillText("STALL",cx,H-24)}
+      else if(S.gear){g.font="800 19px Arial";g.fillText("GEAR ▼",cx,H-22)}
+      hudTex.needsUpdate=true;
+    };
     var base=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.07,0.16),frameM);
     base.position.set(-0.33,0.845,-1.36);hudGroup.add(base);
   })();
@@ -6155,6 +6251,416 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
   var cabinLight=new THREE.PointLight(0xffe2b0,1.6,6,1.4);
   cabinLight.position.set(0,1.05,-0.55);cockpitGroup.add(cabinLight);
 
+  /* ================= modern glass cockpit: PFD + MFD ================= */
+  var glassGroup=new THREE.Group();cockpitGroup.add(glassGroup);
+  var modernDress=new THREE.Group();cockpitGroup.add(modernDress);
+  var sabreDress=new THREE.Group();cockpitGroup.add(sabreDress);
+  var mcpGroup=new THREE.Group();modernDress.add(mcpGroup);
+  function screenMesh(cx,cy,w,h,canvas){
+    var bezel=new THREE.Mesh(new THREE.BoxGeometry(w+0.045,h+0.045,0.05),
+      new THREE.MeshStandardMaterial({color:0x11161c,roughness:0.45,metalness:0.35}));
+    bezel.position.set(cx,cy,PANEL.z+0.045);glassGroup.add(bezel);
+    var tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+    var mat=new THREE.MeshBasicMaterial({map:tex,toneMapped:false});
+    faceMats.push(mat);
+    var scr=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
+    scr.position.set(cx,cy,PANEL.z+0.072);glassGroup.add(scr);
+    /* soft glass reflection sheen */
+    var sheen=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+      new THREE.MeshBasicMaterial({color:0xbfe0f2,transparent:true,opacity:0.05,depthWrite:false}));
+    sheen.position.set(cx,cy,PANEL.z+0.075);glassGroup.add(sheen);
+    /* bezel soft-keys */
+    for(var i=0;i<6;i++){
+      var key=new THREE.Mesh(new THREE.BoxGeometry(0.055,0.02,0.02),darkMat);
+      key.position.set(cx-w/2+0.07+i*(w-0.14)/5,cy-h/2-0.038,PANEL.z+0.06);
+      glassGroup.add(key);
+    }
+    return tex;
+  }
+  var pfdCanvas=document.createElement("canvas");pfdCanvas.width=512;pfdCanvas.height=476;
+  var mfdCanvas=document.createElement("canvas");mfdCanvas.width=512;mfdCanvas.height=476;
+  var pfdTex=screenMesh(-0.52,0.48,0.58,0.54,pfdCanvas);
+  var mfdTex=screenMesh(0.18,0.48,0.58,0.54,mfdCanvas);
+  function drawPFD(){
+    var g=pfdCanvas.getContext("2d"),W=512,H=476;
+    var kt=S.speed*1.944,altFt=Math.max(0,S.pos.y-GEAR_H)*3.281,hd=headingDeg();
+    g.fillStyle="#08131f";g.fillRect(0,0,W,H);
+    /* top annunciator bar */
+    g.fillStyle="#0e2236";g.fillRect(0,0,W,36);
+    g.font="800 21px Arial";g.textAlign="left";g.textBaseline="middle";
+    g.fillStyle="#8fd3f4";g.fillText("PFD",14,19);
+    g.textAlign="center";g.font="800 19px 'Noto Sans TC',Arial";
+    g.fillStyle=S.gear?"#2ee66b":"#5a6b78";g.fillText(S.gear?"GEAR ▼ 起落架":"GEAR ▲",196,19);
+    g.fillStyle=S.flaps?"#ffd34d":"#5a6b78";g.fillText(S.flaps?"FLAP ▼ 襟翼":"FLAP ▲",348,19);
+    if(S.stall&&!S.grounded){g.fillStyle="#ff3b2e";g.fillRect(428,4,76,28);
+      g.fillStyle="#fff";g.font="900 19px Arial";g.fillText("STALL",466,19)}
+    /* attitude */
+    var ax=104,ay=44,aw=304,ah=340,acx=ax+aw/2,acy=ay+ah/2;
+    g.save();g.beginPath();g.rect(ax,ay,aw,ah);g.clip();
+    g.translate(acx,acy);g.rotate(-S.roll);
+    var poff=clamp(S.pitch,-0.75,0.75)*RAD*7;
+    g.fillStyle="#2f7fc4";g.fillRect(-340,-340+poff,680,340);
+    g.fillStyle="#7a5a38";g.fillRect(-340,poff,680,340);
+    g.fillStyle="#fff";g.fillRect(-340,poff-2,680,4);
+    g.strokeStyle="rgba(255,255,255,.92)";g.lineWidth=3;
+    g.fillStyle="#fff";g.font="700 17px Arial";g.textAlign="center";
+    [-30,-20,-10,10,20,30].forEach(function(pd){
+      var y=poff-pd*7,w=Math.abs(pd)===10?52:36;
+      g.beginPath();g.moveTo(-w,y);g.lineTo(-16,y);g.moveTo(16,y);g.lineTo(w,y);g.stroke();
+      g.fillText(String(Math.abs(pd)),-w-18,y);g.fillText(String(Math.abs(pd)),w+18,y);
+    });
+    g.restore();
+    /* roll arc + pointer */
+    g.strokeStyle="#fff";g.lineWidth=3;
+    [-60,-45,-30,-20,-10,0,10,20,30,45,60].forEach(function(rd){
+      var a=(-90+rd)*DEG,r1=rd%30===0?138:146;
+      g.beginPath();
+      g.moveTo(acx+Math.cos(a)*r1,acy+Math.sin(a)*r1);
+      g.lineTo(acx+Math.cos(a)*154,acy+Math.sin(a)*154);g.stroke();
+    });
+    g.save();g.translate(acx,acy);g.rotate(S.roll);
+    g.fillStyle="#ffd34d";g.beginPath();
+    g.moveTo(0,-128);g.lineTo(11,-146);g.lineTo(-11,-146);g.closePath();g.fill();
+    g.restore();
+    /* flight-director bars follow the pilot's input */
+    g.strokeStyle="#ff4fd8";g.lineWidth=5;
+    var fdx=acx+clamp(lastInput.roll,-1,1)*34,fdy=acy-clamp(lastInput.pitch,-1,1)*34;
+    g.beginPath();g.moveTo(fdx,acy-86);g.lineTo(fdx,acy+86);
+    g.moveTo(acx-86,fdy);g.lineTo(acx+86,fdy);g.stroke();
+    /* fixed aircraft symbol */
+    g.strokeStyle="#ffd34d";g.lineWidth=6;
+    g.beginPath();g.moveTo(acx-72,acy);g.lineTo(acx-26,acy);g.lineTo(acx-26,acy+14);
+    g.moveTo(acx+72,acy);g.lineTo(acx+26,acy);g.lineTo(acx+26,acy+14);g.stroke();
+    g.fillStyle="#ffd34d";g.beginPath();g.arc(acx,acy,6,0,7);g.fill();
+    /* speed tape */
+    var sy0=44,sy1=384,scy=(sy0+sy1)/2,ppk=3.2;
+    g.fillStyle="rgba(10,24,40,.88)";g.fillRect(12,sy0,86,sy1-sy0);
+    function spdY(v){return scy-(v-kt)*ppk}
+    g.fillStyle="#3fae62";
+    g.fillRect(84,Math.max(sy0,spdY(gaugeSpec.asiGreen[1])),10,
+      Math.min(sy1,spdY(gaugeSpec.asiGreen[0]))-Math.max(sy0,spdY(gaugeSpec.asiGreen[1])));
+    g.fillStyle="#f5c542";
+    g.fillRect(84,sy0,10,Math.max(0,Math.min(sy1,spdY(gaugeSpec.asiGreen[1]))-sy0));
+    g.fillStyle="#e8eef2";
+    g.fillRect(76,Math.max(sy0,spdY(gaugeSpec.asiWhite[1])),7,
+      Math.min(sy1,spdY(gaugeSpec.asiWhite[0]))-Math.max(sy0,spdY(gaugeSpec.asiWhite[1])));
+    g.fillStyle="#e23b2e";
+    g.fillRect(84,Math.max(sy0,spdY(gaugeSpec.stallKt)),10,sy1-Math.max(sy0,spdY(gaugeSpec.stallKt)));
+    var sStep=gaugeSpec.asiMax>300?20:10;
+    g.font="700 19px Arial";g.textAlign="right";
+    for(var v=Math.floor((kt-56)/sStep)*sStep;v<kt+56;v+=sStep){
+      if(v<0)continue;var y=spdY(v);if(y<sy0+8||y>sy1-8)continue;
+      g.strokeStyle="#fff";g.lineWidth=3;
+      g.beginPath();g.moveTo(66,y);g.lineTo(76,y);g.stroke();
+      if(v%(sStep*2)===0){g.fillStyle="#fff";g.fillText(String(v),62,y)}
+    }
+    g.fillStyle="#0a1622";g.strokeStyle="#fff";g.lineWidth=3;
+    g.fillRect(6,scy-25,98,50);g.strokeRect(6,scy-25,98,50);
+    g.fillStyle=S.stall&&!S.grounded?"#ff5a4e":"#fff";
+    g.font="900 34px Arial";g.textAlign="center";g.fillText(String(Math.round(kt)),46,scy+1);
+    g.font="700 16px Arial";g.fillStyle="#8fd3f4";g.fillText("KT 節",84,scy+1);
+    /* altitude tape */
+    g.fillStyle="rgba(10,24,40,.88)";g.fillRect(414,sy0,86,sy1-sy0);
+    function altY(ft){return scy-(ft-altFt)*0.32}
+    g.font="700 18px Arial";g.textAlign="left";
+    for(var f2=Math.floor((altFt-560)/100)*100;f2<altFt+560;f2+=100){
+      if(f2<0)continue;var y2=altY(f2);if(y2<sy0+8||y2>sy1-8)continue;
+      g.strokeStyle="#fff";g.lineWidth=3;
+      g.beginPath();g.moveTo(414,y2);g.lineTo(424,y2);g.stroke();
+      if(f2%200===0){g.fillStyle="#fff";g.fillText(String(f2),428,y2)}
+    }
+    g.fillStyle="#0a1622";g.strokeStyle="#fff";
+    g.fillRect(408,scy-25,98,50);g.strokeRect(408,scy-25,98,50);
+    g.fillStyle="#fff";g.font="900 29px Arial";g.textAlign="center";
+    g.fillText(String(Math.round(altFt)),452,scy+1);
+    g.font="700 15px Arial";g.fillStyle="#8fd3f4";g.fillText("FT",490,scy+1);
+    /* vertical-speed marker */
+    var vsFpm=S.vspeed*196.85,vsY=scy-clamp(vsFpm,-2000,2000)/2000*118;
+    g.strokeStyle="rgba(255,255,255,.4)";g.lineWidth=2;
+    g.beginPath();g.moveTo(410,sy0+14);g.lineTo(410,sy1-14);g.stroke();
+    g.fillStyle=vsFpm>=-50?"#2ee66b":"#ffb340";
+    g.beginPath();g.moveTo(402,vsY);g.lineTo(414,vsY-8);g.lineTo(414,vsY+8);g.closePath();g.fill();
+    /* heading tape */
+    var hy=392;
+    g.fillStyle="rgba(10,24,40,.88)";g.fillRect(ax,hy,aw,48);
+    g.font="700 19px Arial";g.textAlign="center";
+    for(var d=-50;d<=50;d+=10){
+      var deg=((Math.round((hd+d)/10)*10)%360+360)%360;
+      var x=acx+angDiff(deg*DEG,hd*DEG)*RAD*3.0;
+      if(x<ax+12||x>ax+aw-12)continue;
+      g.strokeStyle="#fff";g.lineWidth=3;
+      g.beginPath();g.moveTo(x,hy+30);g.lineTo(x,hy+42);g.stroke();
+      var names={0:"N",90:"E",180:"S",270:"W"};
+      g.fillStyle=names[deg]?"#ffd34d":"#fff";
+      g.fillText(names[deg]||String(deg/10),x,hy+15);
+    }
+    g.fillStyle="#0a1622";g.strokeStyle="#ffd34d";g.lineWidth=3;
+    g.fillRect(acx-36,hy+24,72,26);g.strokeRect(acx-36,hy+24,72,26);
+    g.fillStyle="#ffd34d";g.font="900 21px Arial";
+    g.fillText(("00"+Math.round(hd===0?360:hd)).slice(-3)+"°",acx,hy+38);
+    /* bottom data line */
+    g.font="700 18px 'Noto Sans TC',Arial";g.fillStyle="#8fd3f4";g.textAlign="left";
+    g.fillText("油門 "+Math.round(S.throttle*100)+"%",14,460);
+    g.textAlign="right";
+    g.fillText("垂直 "+(S.vspeed>=0?"+":"")+S.vspeed.toFixed(1)+" 米/秒",498,460);
+    pfdTex.needsUpdate=true;
+  }
+  function drawMFD(){
+    var g=mfdCanvas.getContext("2d"),W=512,H=476,hd=headingDeg();
+    g.fillStyle="#07131f";g.fillRect(0,0,W,H);
+    g.fillStyle="#0e2236";g.fillRect(0,0,W,36);
+    g.font="800 21px Arial";g.textAlign="left";g.textBaseline="middle";
+    g.fillStyle="#8fd3f4";g.fillText("MFD · 地圖 MAP",14,19);
+    g.textAlign="right";g.fillStyle="#d7e6f0";
+    g.fillText("飛行 "+fmtTime(S.flightTime),498,19);
+    /* moving map, heading-up */
+    var mx=14,my=44,mw=322,mh=348,mcx=mx+mw/2,mcy=my+mh/2,scale=0.115;
+    g.save();g.beginPath();g.rect(mx,my,mw,mh);g.clip();
+    g.fillStyle="#0b2a1e";g.fillRect(mx,my,mw,mh);
+    var fwdX=Math.sin(S.heading),fwdZ=-Math.cos(S.heading);
+    var rgtX=Math.cos(S.heading),rgtZ=Math.sin(S.heading);
+    function mapPt(wx,wz){
+      var dx=wx-S.pos.x,dz=wz-S.pos.z;
+      return [mcx+(dx*rgtX+dz*rgtZ)*scale,mcy-(dx*fwdX+dz*fwdZ)*scale];
+    }
+    /* sea to the far side + terrain blobs for orientation */
+    g.fillStyle="#123f63";
+    [[-2600,-2600],[2600,-2600],[-2600,2600],[2600,2600],[0,-3000],[0,3000]].forEach(function(p){
+      var q=mapPt(p[0],p[1]);g.beginPath();g.arc(q[0],q[1],150,0,7);g.fill();
+    });
+    g.strokeStyle="rgba(143,211,244,.35)";g.lineWidth=2;
+    [400,800,1200].forEach(function(r){
+      g.beginPath();g.arc(mcx,mcy,r*scale,0,7);g.stroke();
+      g.fillStyle="rgba(143,211,244,.8)";g.font="700 15px Arial";g.textAlign="left";
+      g.fillText(r+"m",mcx+6,mcy-r*scale+12);
+    });
+    /* runway 36/18 */
+    var rA=mapPt(0,-460),rB=mapPt(0,460);
+    g.strokeStyle="#e8ecf0";g.lineWidth=Math.max(4,38*scale);g.lineCap="round";
+    g.beginPath();g.moveTo(rA[0],rA[1]);g.lineTo(rB[0],rB[1]);g.stroke();
+    g.strokeStyle="#3c4046";g.lineWidth=Math.max(2,30*scale);
+    g.beginPath();g.moveTo(rA[0],rA[1]);g.lineTo(rB[0],rB[1]);g.stroke();
+    var ap=mapPt(120,270);
+    g.fillStyle="#8fd3f4";g.font="800 16px 'Noto Sans TC',Arial";g.textAlign="center";
+    g.fillText("機場",ap[0],ap[1]);
+    /* rings */
+    rings.forEach(function(r,i){
+      var q=mapPt(r.pos.x,r.pos.z);
+      if(q[0]<mx-30||q[0]>mx+mw+30||q[1]<my-30||q[1]>my+mh+30)return;
+      var isNext=(i===S.ringIdx&&!r.done);
+      g.strokeStyle=r.done?"#51d88a":(isNext?"#ffd34d":"#37c8e8");
+      g.lineWidth=isNext?5:3;
+      g.beginPath();g.arc(q[0],q[1],Math.max(8,17*ringScale*scale),0,7);g.stroke();
+      g.fillStyle=g.strokeStyle;g.font="800 16px Arial";
+      g.fillText(String(i+1),q[0],q[1]);
+    });
+    /* own aircraft symbol */
+    g.fillStyle="#ffd34d";g.strokeStyle="#23160a";g.lineWidth=2;
+    g.beginPath();g.moveTo(mcx,mcy-17);g.lineTo(mcx+13,mcy+13);g.lineTo(mcx,mcy+6);
+    g.lineTo(mcx-13,mcy+13);g.closePath();g.fill();g.stroke();
+    /* north arrow */
+    g.save();g.translate(mx+30,my+34);g.rotate(-S.heading);
+    g.fillStyle="#fff";g.beginPath();g.moveTo(0,-17);g.lineTo(7,8);g.lineTo(-7,8);
+    g.closePath();g.fill();
+    g.font="900 17px Arial";g.textAlign="center";g.fillText("N",0,-26);
+    g.restore();
+    g.restore();
+    g.strokeStyle="rgba(143,211,244,.4)";g.lineWidth=2;g.strokeRect(mx,my,mw,mh);
+    /* engine + status column */
+    var ex=348,ew=150;
+    var jet=gaugeSpec.engine==="n1";
+    var engVal=jet?(18+S.throttle*86):(600+S.throttle*1850);
+    var engMax=jet?110:3000,engFrac=clamp(engVal/engMax,0,1);
+    g.fillStyle="#8fd3f4";g.font="800 19px 'Noto Sans TC',Arial";g.textAlign="center";
+    g.fillText(jet?"發動機 N1":"發動機 RPM",ex+ew/2,62);
+    g.lineWidth=13;g.strokeStyle="#22384c";
+    g.beginPath();g.arc(ex+ew/2,128,52,Math.PI*0.85,Math.PI*2.15);g.stroke();
+    g.strokeStyle=engFrac>0.92?"#ff7a45":"#2ee66b";
+    g.beginPath();g.arc(ex+ew/2,128,52,Math.PI*0.85,Math.PI*(0.85+1.3*engFrac));g.stroke();
+    g.fillStyle="#fff";g.font="900 34px Arial";
+    g.fillText(jet?String(Math.round(engVal)):String(Math.round(engVal/100)/10),ex+ew/2,124);
+    g.font="700 16px Arial";g.fillStyle="#8fd3f4";
+    g.fillText(jet?"%":"×1000",ex+ew/2,152);
+    /* throttle bar */
+    g.textAlign="left";g.font="700 17px 'Noto Sans TC',Arial";g.fillStyle="#d7e6f0";
+    g.fillText("油門 THR",ex,196);
+    g.fillStyle="#22384c";g.fillRect(ex,206,ew,16);
+    g.fillStyle="#f5a623";g.fillRect(ex,206,ew*S.throttle,16);
+    g.fillStyle="#fff";g.textAlign="right";g.fillText(Math.round(S.throttle*100)+"%",ex+ew,196);
+    /* gear / flap status */
+    function statusBox(y,label,on,onTxt,offTxt){
+      g.fillStyle=on?"rgba(46,158,98,.85)":"rgba(34,56,76,.9)";
+      g.fillRect(ex,y,ew,40);
+      g.strokeStyle=on?"#7ee2a8":"rgba(143,211,244,.4)";g.lineWidth=2;g.strokeRect(ex,y,ew,40);
+      g.fillStyle="#fff";g.font="800 18px 'Noto Sans TC',Arial";g.textAlign="center";
+      g.fillText(label+" "+(on?onTxt:offTxt),ex+ew/2,y+21);
+    }
+    statusBox(238,"起落架",S.gear,"▼ 放下","▲ 收起");
+    statusBox(286,"襟翼",S.flaps,"▼ 放下","▲ 收起");
+    /* next ring */
+    g.textAlign="center";g.fillStyle="#8fd3f4";g.font="800 18px 'Noto Sans TC',Arial";
+    if(S.ringIdx<rings.length){
+      var rp=rings[S.ringIdx].pos;
+      var dist=Math.round(S.pos.distanceTo(rp));
+      var brg=Math.round(((Math.atan2(rp.x-S.pos.x,-(rp.z-S.pos.z))*RAD)%360+360)%360);
+      g.fillText("下一個光圈 "+(S.ringIdx+1)+"/"+rings.length,ex+ew/2,352);
+      g.fillStyle="#ffd34d";g.font="900 26px Arial";
+      g.fillText(dist+" 米",ex+ew/2,382);
+      g.fillStyle="#d7e6f0";g.font="700 17px Arial";
+      g.fillText("方位 "+("00"+(brg===0?360:brg)).slice(-3)+"°",ex+ew/2,408);
+    }else{
+      g.fillStyle="#51d88a";g.font="900 22px 'Noto Sans TC',Arial";
+      g.fillText("光圈全部完成",ex+ew/2,366);
+      g.fillStyle="#d7e6f0";g.font="700 17px Arial";
+      g.fillText("降落回跑道吧",ex+ew/2,396);
+    }
+    /* comm bar */
+    g.fillStyle="#0e2236";g.fillRect(0,404,W,72);
+    g.font="700 17px Arial";g.textAlign="left";g.fillStyle="#8fd3f4";
+    g.fillText("COM1 無線電",16,424);g.fillText("NAV1 導航",188,424);g.fillText("XPDR 應答機",360,424);
+    g.font="900 30px 'Courier New',monospace";
+    g.fillStyle="#ffb340";g.fillText("118.10",16,456);
+    g.fillStyle="#7ee2a8";g.fillText("110.50",188,456);
+    g.fillStyle="#ffd34d";g.fillText("1200",360,456);
+    mfdTex.needsUpdate=true;
+  }
+  var drawGlassScreens=function(){if(!S)return;drawPFD();drawMFD()};
+
+  /* MCP mode-control bar on the glareshield (airliner / fighter) */
+  (function(){
+    var mt=canvasTex(1024,96,function(g,W,H){
+      g.fillStyle="#1b2129";g.fillRect(0,0,W,H);
+      g.strokeStyle="rgba(255,255,255,.16)";g.lineWidth=2;g.strokeRect(6,6,W-12,H-12);
+      var cells=[["SPD 速度","---"],["HDG 航向","360"],["ALT 高度","---"],["V/S 垂直","0"],["AP 自動駕駛","OFF"]];
+      cells.forEach(function(c,i){
+        var x=26+i*200;
+        g.fillStyle="#8fd3f4";g.font="700 22px 'Noto Sans TC',Arial";g.textAlign="center";
+        g.fillText(c[0],x+82,30);
+        g.fillStyle="#0a0f0a";g.fillRect(x+22,42,120,40);
+        g.fillStyle="#ffb340";g.font="800 32px 'Courier New',monospace";
+        g.fillText(c[1],x+82,72);
+      });
+    });
+    var bar=new THREE.Mesh(new THREE.BoxGeometry(1.46,0.135,0.07),darkMat);
+    bar.position.set(-0.05,0.90,-1.31);bar.rotation.x=-0.32;mcpGroup.add(bar);
+    var face=new THREE.Mesh(new THREE.PlaneGeometry(1.42,0.125),
+      new THREE.MeshBasicMaterial({map:mt.tex,toneMapped:false}));
+    face.position.set(-0.05,0.905,-1.272);face.rotation.x=-0.32;mcpGroup.add(face);
+    faceMats.push(face.material);
+    [-0.62,-0.34,-0.05,0.24,0.52].forEach(function(x){
+      var knob=new THREE.Mesh(new THREE.CylinderGeometry(0.032,0.032,0.04,16),metalMat);
+      knob.rotation.x=Math.PI/2-0.32;knob.position.set(x,0.845,-1.27);mcpGroup.add(knob);
+    });
+  })();
+  /* overhead switch panel */
+  (function(){
+    var ot=canvasTex(640,300,function(g,W,H){
+      g.fillStyle="#232a33";g.fillRect(0,0,W,H);
+      g.strokeStyle="rgba(255,255,255,.15)";g.lineWidth=2;g.strokeRect(10,10,W-20,H-20);
+      var rows=[["BAT 電瓶","GEN 發電機","APU","FUEL PUMP 燃油泵"],
+                ["BEACON 信標","STROBE 頻閃","LAND 著陸燈","TAXI 滑行燈"],
+                ["PITOT HEAT","ICE 防冰","CABIN 客艙燈","SEAT BELTS 安全帶"]];
+      rows.forEach(function(row,r){
+        row.forEach(function(label,c){
+          var x=26+c*152,y=26+r*88;
+          g.fillStyle="#141a21";g.fillRect(x,y,134,72);
+          g.strokeStyle="rgba(143,211,244,.35)";g.strokeRect(x,y,134,72);
+          g.fillStyle="#d7e6f0";g.font="700 19px 'Noto Sans TC',Arial";g.textAlign="center";
+          g.fillText(label,x+67,y+26);
+          g.fillStyle=(r+c)%3?"#2ee66b":"#5a6b78";
+          g.beginPath();g.arc(x+67,y+52,9,0,7);g.fill();
+        });
+      });
+    });
+    var side=new THREE.MeshStandardMaterial({color:0x232a33,roughness:0.9});
+    var under=new THREE.MeshBasicMaterial({map:ot.tex,toneMapped:false});
+    faceMats.push(under);
+    var oh=new THREE.Mesh(new THREE.BoxGeometry(1.18,0.055,0.56),
+      [side,side,side,under,side,side]);
+    oh.position.set(0,1.26,-0.32);oh.rotation.x=0.42;modernDress.add(oh);
+  })();
+  /* side consoles, armrests, visors, carpet, seat belts */
+  (function(){
+    var ct=canvasTex(256,512,function(g,W,H){
+      g.fillStyle="#20262e";g.fillRect(0,0,W,H);
+      var labels=["TRIM 配平","FLAP 襟翼","SPEED BRAKE 減速板","PARK BRAKE 駐車煞車","LIGHTS 燈光","AUDIO 音訊"];
+      labels.forEach(function(s,i){
+        var y=24+i*80;
+        g.fillStyle="#141a21";g.fillRect(18,y,W-36,62);
+        g.strokeStyle="rgba(143,211,244,.3)";g.strokeRect(18,y,W-36,62);
+        g.fillStyle="#d7e6f0";g.font="700 21px 'Noto Sans TC',Arial";g.textAlign="center";
+        g.fillText(s,W/2,y+26);
+        g.fillStyle=i%2?"#ffd34d":"#2ee66b";
+        g.beginPath();g.arc(W/2,y+48,7,0,7);g.fill();
+      });
+    });
+    [-1,1].forEach(function(s){
+      var cons=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.20,1.45),panelMat);
+      cons.position.set(s*0.72,-0.46,-0.52);modernDress.add(cons);
+      var top=new THREE.Mesh(new THREE.PlaneGeometry(0.20,1.38),
+        new THREE.MeshBasicMaterial({map:ct.tex,toneMapped:false}));
+      top.rotation.x=-Math.PI/2;top.rotation.z=s>0?Math.PI:0;
+      top.position.set(s*0.72,-0.355,-0.52);modernDress.add(top);
+      faceMats.push(top.material);
+      var arm=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.07,0.72),seatMat);
+      arm.position.set(s*0.70,-0.27,0.30);modernDress.add(arm);
+      var visor=new THREE.Mesh(new THREE.PlaneGeometry(0.60,0.32),
+        new THREE.MeshPhysicalMaterial({color:0x2a3a46,transparent:true,opacity:0.42,
+          roughness:0.15,side:THREE.DoubleSide,depthWrite:false}));
+      visor.position.set(s*0.36,1.10,-1.22);visor.rotation.x=-1.05;modernDress.add(visor);
+    });
+    var carpetTex=canvasTex(256,256,function(g,W,H){
+      g.fillStyle="#2c3e50";g.fillRect(0,0,W,H);
+      for(var i=0;i<900;i++){g.fillStyle="rgba(255,255,255,"+(Math.random()*0.06)+")";
+        g.fillRect(Math.random()*W,Math.random()*H,3,3);}
+      g.fillStyle="rgba(245,166,35,.5)";g.fillRect(0,H/2-3,W,6);
+    });
+    carpetTex.tex.wrapS=carpetTex.tex.wrapT=THREE.RepeatWrapping;
+    carpetTex.tex.repeat.set(2,3);
+    var carpet=new THREE.Mesh(new THREE.PlaneGeometry(1.6,2.4),
+      new THREE.MeshStandardMaterial({map:carpetTex.tex,roughness:1}));
+    carpet.rotation.x=-Math.PI/2;carpet.position.set(0,-0.645,-0.45);modernDress.add(carpet);
+    [-0.33,0.33].forEach(function(x){
+      [-0.5,0.5].forEach(function(rz){
+        var belt=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.78,0.015),
+          new THREE.MeshStandardMaterial({color:0x1f3a5f,roughness:0.95}));
+        belt.position.set(x,0.04,0.605);belt.rotation.z=rz;belt.rotation.x=0.12;
+        modernDress.add(belt);
+      });
+      var buckle=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.09,0.03),metalMat);
+      buckle.position.set(x,-0.30,0.56);modernDress.add(buckle);
+    });
+  })();
+  /* Sabre dressing: gunsight, olive glareshield pad, armored headrest */
+  (function(){
+    var olive=new THREE.MeshStandardMaterial({color:0x4a5240,roughness:0.92});
+    var pad=new THREE.Mesh(new THREE.BoxGeometry(1.84,0.035,0.26),olive);
+    pad.position.set(0,0.825,-1.46);pad.rotation.x=-0.10;sabreDress.add(pad);
+    var base=new THREE.Mesh(new THREE.BoxGeometry(0.17,0.11,0.24),darkMat);
+    base.position.set(-0.33,0.92,-1.38);sabreDress.add(base);
+    var glass=new THREE.Mesh(new THREE.PlaneGeometry(0.21,0.23),
+      new THREE.MeshPhysicalMaterial({color:0xcfe8d8,transparent:true,opacity:0.20,
+        roughness:0.08,side:THREE.DoubleSide,depthWrite:false}));
+    glass.position.set(-0.33,1.06,-1.41);glass.rotation.x=-0.16;sabreDress.add(glass);
+    var retMat=new THREE.MeshBasicMaterial({color:0xffb340,toneMapped:false,transparent:true,opacity:0.95});
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(0.048,0.0035,6,28),retMat);
+    ring.position.set(-0.33,1.06,-1.395);ring.rotation.x=-0.16;sabreDress.add(ring);
+    var dot=new THREE.Mesh(new THREE.CircleGeometry(0.006,10),retMat);
+    dot.position.set(-0.33,1.06,-1.394);dot.rotation.x=-0.16;sabreDress.add(dot);
+    [-1,1].forEach(function(s){
+      var bar=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.004,0.003),retMat);
+      bar.position.set(-0.33+s*0.085,1.06,-1.395);bar.rotation.x=-0.16;sabreDress.add(bar);
+    });
+    var armor=new THREE.Mesh(new THREE.BoxGeometry(0.36,0.46,0.07),olive);
+    armor.position.set(-0.33,0.64,0.84);armor.rotation.x=0.12;sabreDress.add(armor);
+    var knee=new THREE.Mesh(new THREE.BoxGeometry(0.30,0.02,0.38),
+      new THREE.MeshStandardMaterial({color:0x6b5a43,roughness:0.9}));
+    knee.position.set(0.30,-0.36,0.30);knee.rotation.set(-0.25,0.2,0);sabreDress.add(knee);
+  })();
+  var sharedInterior=cockpitGroup.children.filter(function(c){
+    return c!==glassGroup&&c!==modernDress&&c!==sabreDress;
+  });
+
   /* ----- live update ----- */
   var dynT=0;
   drawAttitude(0,0);drawTurn(0,0);
@@ -6170,7 +6676,9 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
     var engVal=gaugeSpec.engine==="n1"?(18+S.throttle*86):(600+S.throttle*1850);
     G.rpm.rotation.z=-G.rpmAngle(engVal);
     dynT-=dt;
-    if(dynT<=0){dynT=0.12;drawAttitude(S.pitch,S.roll);drawTurn(S.roll,lastInput.rud)}
+    if(dynT<=0){dynT=0.11;drawAttitude(S.pitch,S.roll);drawTurn(S.roll,lastInput.rud);
+      if(glassGroup.visible)drawGlassScreens();
+      if(hudGroup.visible&&hudDraw)hudDraw();}
     /* controls follow input */
     yoke.rotation.z=-lastInput.roll*0.65;
     yoke.position.z=-1.04+lastInput.pitch*0.085;
@@ -6199,15 +6707,29 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
     cabinLight.intensity=timeMode==="night"?3.2:(timeMode==="dusk"?2.4:1.6);
   };
   setCockpitAircraft=function(spec){
-    gaugeSpec={asiMax:spec.asiMax,asiWhite:spec.asiWhite,asiGreen:spec.asiGreen,engine:spec.engine};
+    gaugeSpec={asiMax:spec.asiMax,asiWhite:spec.asiWhite,asiGreen:spec.asiGreen,engine:spec.engine,
+      era:spec.era,stallKt:Math.round(spec.stall*1.944),liftKt:Math.round(spec.lift*1.944)};
+    panelEra=spec.era==="analog"?"analog":"modern";
     panelTitle=spec.panelTitle;
     engLabel=spec.engine==="n1"?"N1 發動機":"RPM 發動機";
     drawPanel(panelTex.ctx,1024,564);panelTex.tex.needsUpdate=true;
     drawAsi();drawEngine();
+    var wright=spec.era==="wright",modern=spec.era==="modern",analog=spec.era==="analog";
+    sharedInterior.forEach(function(c){c.visible=!wright});
+    glassGroup.visible=modern;
+    modernDress.visible=modern;
+    mcpGroup.visible=modern&&spec.id!=="light";
+    sabreDress.visible=analog;
+    gaugeGrps.forEach(function(grp){
+      if(grp.position.x<0.1)grp.visible=analog;   /* analog six-pack only on the Sabre */
+    });
+    radioParts.forEach(function(p){p.visible=analog});
     hudGroup.visible=spec.id==="fighter";
-    centerStick.visible=spec.id==="fighter";
-    yoke.visible=spec.id!=="fighter";
+    centerStick.visible=spec.id==="fighter"||spec.id==="sabre";
+    yoke.visible=spec.id==="light"||spec.id==="airliner";
     copilotYoke.visible=spec.id==="airliner";
+    propLever.visible=spec.id==="light";
+    mixLever.visible=spec.id==="light";
     cockpitGroup.scale.setScalar(spec.cockpitScale);
     cockpitGroup.position.set(spec.cockpitPos[0],spec.cockpitPos[1],spec.cockpitPos[2]);
   };
@@ -6239,32 +6761,70 @@ var canopyMesh=null,cockpitGroup=null,updateCockpitGauges=null,setCockpitAircraf
 /* ================= aircraft selection: light / fighter / airliner ================= */
 var currentAircraft="light",ringScale=1;
 var AIRCRAFT={
- light:{id:"light",name:"輕航機",panelTitle:"飛行學校 TRAINER",engine:"rpm",
+ wright:{id:"wright",name:"萊特原型機",panelTitle:"1903 WRIGHT FLYER",engine:"wright",era:"wright",
+  gearH:0.97,cockpitScale:1,cockpitPos:[0,0,0],eye:[-0.45,0.66,0.10],asiMax:40,asiWhite:[14,26],asiGreen:[18,32],
+  stall:9,stallFlap:9,lift:11,liftFlap:11,maxSpeed:17,
+  chase:[16,19],chaseH:[4.5,6],wingView:[-8.5,0,2.4],menuR:18,menuY:4.5,lookY:1.1,ringScale:1.7,gearTravel:0.01,
+  sound:[34,58],thrRate:2.2,turnMul:0.55,aileronMul:0.35,comboWindow:45,grassOk:true,
+  noFlap:true,noGear:true,noLandingLight:true,tutAlt:30,tutTurn:45,
+  controlName:"臀部搖籃與槓桿",pullName:"槓桿",
+  landHint:"沒有襟翼和起落架，靠滑橇著地：油門收到約三成、速度約 24 節、下降率小於 2 米/秒，輕輕落在跑道或草地上",
+  viewLabels:["前方","前翼與槓桿","左翼","右翼","發動機"],
+  lookHint:"拖曳環顧雙翼與前翼 · 點數字標籤認識 1903 年的控制",
+  learnTitle:"1903 年，只有這些",
+  learnIntro:"萊特兄弟的原型機沒有座艙、沒有儀表板。飛行員趴在下翼上，靠風速計、碼錶和眼睛飛行。點任一項，鏡頭會轉過去並打開說明。",
+  learnObjective:"認識 1903 年的飛行",
+  cockpitToast:"第一人稱 · 趴在下翼上",
+  course:[[0,26,-180],[260,34,-520],[560,40,-300],[540,36,140],[200,30,380],[-220,32,430],[-480,38,120],[-380,34,-320]],
+  phys:{thrustG:3.2,thrustA:3.4,dragG:0.004,dragLin:0.03,dragA:0.006,gearDrag:0,flapDrag:0,bankDrag:0.004,
+        brake:2.5,steer:0.22,effRef:12,pitchRate:0.38,rollRate:0.75,stability:0.15,pitchMax:0.36,pitchMin:-0.42,rollMax:0.68,landVs:3.8,landBank:0.34},
+  detail:"1903 年萊特兄弟原型機（致敬版）：木頭與布做的雙翼，12 馬力發動機帶動兩具推式螺旋槳。沒有座艙、沒有襟翼和輪子，飛行員趴在下翼上，左右移動臀部拉鋼索「翹曲」機翼轉彎。它飛得慢、反應鈍，光圈挑戰也換成低空短程版——感受一下人類第一次離地有多不容易。",
+  parts:null},
+ sabre:{id:"sabre",name:"軍刀機",panelTitle:"F-86 軍刀機 SABRE",engine:"n1",era:"analog",
+  gearH:1.98,cockpitScale:0.88,cockpitPos:[0,0.19,-2.2],asiMax:460,asiWhite:[55,140],asiGreen:[70,380],
+  stall:34,stallFlap:29,lift:46,liftFlap:40,maxSpeed:190,
+  chase:[27,33],chaseH:[7.5,9.5],wingView:[-9.5,0,2.6],menuR:28,menuY:8,lookY:2.6,ringScale:1.25,gearTravel:1.4,
+  sound:[72,125],thrRate:0.95,turnMul:0.95,tutAlt:120,tutTurn:60,
+  controlName:"操縱桿",pullName:"桿",
+  landHint:"降落前放下襟翼（F）減速，油門收到約 30%，下降率控制在 3 米/秒內，著地前輕輕抬頭拉平",
+  learnTitle:"類比儀表的年代",
+  learnIntro:"1949 年的軍刀機沒有螢幕，整面牆都是機械指針儀表，靠陀螺和氣壓管工作。點任一項，鏡頭會轉過去並打開說明。",
+  phys:{thrustG:11,thrustA:12.5,dragG:0.0008,dragLin:0.018,dragA:0.00042,gearDrag:0.00008,flapDrag:0.00015,bankDrag:0.00025,
+        brake:6.5,steer:0.3,effRef:48,pitchRate:0.8,rollRate:2.0,stability:0.35,pitchMax:0.7,pitchMin:-0.75,rollMax:1.3,landVs:7.5,landBank:0.5},
+  detail:"軍刀機（F-86 式）：1949 年的早期噴射戰鬥機，機頭正中央一個圓形進氣口把空氣吞進發動機，後掠翼讓它能飛得更快。座艙是滿牆的類比指針儀表加一具瞄準具，沒有螢幕、沒有後燃器，噴射發動機反應還慢半拍——推油門要提前。",
+  parts:null},
+ light:{id:"light",name:"輕航機",panelTitle:"輕航機 GLASS",engine:"rpm",era:"modern",
+  thrRate:1.8,tutAlt:120,tutTurn:60,controlName:"駕駛軛",pullName:"桿",
+  landHint:"降落前放下襟翼（F）減速，油門收到約 30%，下降率控制在 3 米/秒內，著地前輕輕抬頭拉平",
   gearH:1.72,cockpitScale:1,cockpitPos:[0,0,0],asiMax:160,asiWhite:[35,85],asiGreen:[45,130],
   stall:22,stallFlap:17.5,lift:27,liftFlap:23,maxSpeed:95,
   chase:[23,27],chaseH:[7,8.5],wingView:[-7.5,1.5,2.2],menuR:24,menuY:7.5,lookY:2.4,ringScale:1,gearTravel:1.15,
   sound:[48,88],
   phys:{thrustG:7.2,thrustA:8.6,dragG:0.0016,dragLin:0.012,dragA:0.00135,gearDrag:0.00045,flapDrag:0.0009,bankDrag:0.0011,
         brake:5.2,steer:0.34,effRef:30,pitchRate:0.62,rollRate:1.55,stability:0.55,pitchMax:0.62,pitchMin:-0.72,rollMax:1.25,landVs:6.5,landBank:0.5},
-  detail:"輕航機：機翼大、速度慢、反應溫和，是學飛行的第一台飛機。螺旋槳發動機看 RPM 轉速，先在它身上把儀表和起降練熟。",
+  detail:"輕航機：機翼大、速度慢、反應溫和，是學飛行的第一台飛機。現代教練機用玻璃座艙：左邊 PFD 整合姿態與速度/高度帶，右邊 MFD 是移動地圖。螺旋槳發動機看 RPM，先在它身上把儀表和起降練熟。",
   parts:null},
- fighter:{id:"fighter",name:"戰鬥機",panelTitle:"戰鬥機 FIGHTER",engine:"n1",
+ fighter:{id:"fighter",name:"戰鬥機",panelTitle:"戰鬥機 FIGHTER",engine:"n1",era:"modern",
+  thrRate:1.5,tutAlt:120,tutTurn:60,controlName:"操縱桿",pullName:"桿",
+  landHint:"降落前放下襟翼（F）減速，油門收到約 30%，下降率控制在 3 米/秒內，著地前輕輕抬頭拉平",
   gearH:2.3,cockpitScale:0.82,cockpitPos:[0,0.28,-2.55],asiMax:560,asiWhite:[62,150],asiGreen:[78,430],
   stall:36,stallFlap:30,lift:50,liftFlap:44,maxSpeed:250,
   chase:[30,37],chaseH:[8,10.5],wingView:[-10.5,0,2.8],menuR:31,menuY:9,lookY:3,ringScale:1.18,gearTravel:1.5,
   sound:[92,165],
   phys:{thrustG:13.5,thrustA:16.5,dragG:0.0009,dragLin:0.02,dragA:0.00023,gearDrag:0.00006,flapDrag:0.00012,bankDrag:0.0002,
         brake:7,steer:0.3,effRef:52,pitchRate:0.95,rollRate:2.7,stability:0.25,pitchMax:0.78,pitchMin:-0.8,rollMax:1.4,landVs:8.5,landBank:0.55},
-  detail:"戰鬥機：推力大、機翼小，所以起飛和失速速度都高很多；座艙有抬頭顯示器（HUD）和中央操縱桿，油門推到底會點燃後燃器。動作靈活，但速度快、轉彎半徑大，要提早規劃路線。",
+  detail:"戰鬥機：推力大、機翼小，所以起飛和失速速度都高很多；座艙有抬頭顯示器（HUD）、玻璃座艙螢幕和中央操縱桿，油門推到底會點燃後燃器。動作靈活，但速度快、轉彎半徑大，要提早規劃路線。",
   parts:null},
- airliner:{id:"airliner",name:"客機",panelTitle:"客機 AIRLINER",engine:"n1",
+ airliner:{id:"airliner",name:"客機",panelTitle:"客機 AIRLINER",engine:"n1",era:"modern",
+  thrRate:0.85,tutAlt:120,tutTurn:60,controlName:"駕駛軛",pullName:"桿",
+  landHint:"降落前放下襟翼（F）減速，油門收到約 30%，下降率控制在 3 米/秒內，著地前輕輕抬頭拉平",
   gearH:4.4,cockpitScale:1.28,cockpitPos:[0,0.95,-13.6],asiMax:380,asiWhite:[60,160],asiGreen:[82,300],
   stall:38,stallFlap:31,lift:52,liftFlap:46,maxSpeed:165,
   chase:[52,63],chaseH:[14,17],wingView:[-21,-2,4.5],menuR:58,menuY:17,lookY:5,ringScale:1.5,gearTravel:2.6,
   sound:[36,64],
   phys:{thrustG:8.8,thrustA:10,dragG:0.00055,dragLin:0.015,dragA:0.00034,gearDrag:0.00005,flapDrag:0.0001,bankDrag:0.00025,
         brake:6.5,steer:0.2,effRef:54,pitchRate:0.4,rollRate:0.85,stability:0.8,pitchMax:0.45,pitchMin:-0.55,rollMax:0.9,landVs:5.5,landBank:0.38},
-  detail:"客機：載很多乘客，機身長、慣性大，操控反應慢半拍，所有動作都要提前、小幅度。駕駛艙有正副駕駛兩個駕駛軛，雙引擎看 N1 百分比，降落要更早對準跑道。",
+  detail:"客機：載很多乘客，機身長、慣性大，操控反應慢半拍，所有動作都要提前、小幅度。玻璃座艙有 PFD/MFD、遮光板上的 MCP 控制面板和正副駕駛兩個駕駛軛，雙引擎看 N1 百分比，降落要更早對準跑道。",
   parts:null}
 };
 function curAC(){return AIRCRAFT[currentAircraft]}
@@ -6537,6 +7097,386 @@ function latheBody(pts,mat,seg){
     }};
 })();
 
+function strutBetween(parent,ax,ay,az,bx,by,bz,r,mat){
+  var a=new THREE.Vector3(ax,ay,az),b=new THREE.Vector3(bx,by,bz);
+  var len=a.distanceTo(b);
+  var m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,7),mat);
+  m.position.copy(a).add(b).multiplyScalar(0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),
+    b.clone().sub(a).normalize());
+  m.castShadow=true;parent.add(m);return m;
+}
+
+/* ----- Sabre: F-86 style nose-intake early jet ----- */
+(function buildSabre(){
+  var g=new THREE.Group();g.visible=false;plane.add(g);
+  var silver=acMat(0xc9d3da,0.36,0.5),silverD=acMat(0x93a1ab,0.42,0.45),
+      dark=acMat(0x22282e,0.7,0.3),metal=acMat(0x6b7680,0.35,0.85),
+      yellow=acMat(0xf5c542,0.45,0.15),black=acMat(0x1c2126,0.85,0.1);
+  var fus=latheBody([[0.44,5.9],[0.58,5.6],[0.78,4.8],[0.9,3.6],[0.97,2.0],[0.98,0],
+                     [0.92,-2.5],[0.78,-4.2],[0.6,-5.4],[0.48,-5.9]],silver,30);
+  acAdd(g,fus,0,0,0);
+  /* nose intake: lip ring + dark duct */
+  var lip=new THREE.Mesh(new THREE.TorusGeometry(0.44,0.095,12,30),silverD);
+  acAdd(g,lip,0,0,-5.86);
+  var duct=new THREE.Mesh(new THREE.CircleGeometry(0.435,28),
+    new THREE.MeshStandardMaterial({color:0x07090c,roughness:1,side:THREE.DoubleSide}));
+  acAdd(g,duct,0,0,-5.80);
+  var ductRing=new THREE.Mesh(new THREE.TorusGeometry(0.30,0.035,8,24),
+    acMat(0x2c343c,0.8,0.4));
+  acAdd(g,ductRing,0,0,-5.82);
+  /* anti-glare panel + yellow nose band */
+  var glare=new THREE.Mesh(new THREE.BoxGeometry(0.56,0.045,2.3),black);
+  glare.rotation.x=0.07;acAdd(g,glare,0,0.80,-4.25);
+  var noseBand=new THREE.Mesh(new THREE.TorusGeometry(0.845,0.075,10,32),yellow);
+  acAdd(g,noseBand,0,0,-4.45);
+  /* gun ports: three .50-cal each side of the nose */
+  [-1,1].forEach(function(s){
+    [0.20,0.02,-0.16].forEach(function(y){
+      var port=new THREE.Mesh(new THREE.SphereGeometry(0.05,10,8),black);
+      port.scale.set(0.5,1,1.6);acAdd(g,port,s*0.64,y,-5.18);
+    });
+  });
+  /* bubble canopy + armored headrest */
+  var canopy=new THREE.Mesh(new THREE.SphereGeometry(0.72,26,18),
+    new THREE.MeshPhysicalMaterial({color:0x14344d,roughness:0.07,metalness:0.15,transparent:true,opacity:0.9}));
+  canopy.scale.set(0.72,0.68,2.2);acAdd(g,canopy,0,0.72,-2.35);
+  var frame=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.04,8,24),silverD);
+  frame.scale.set(1,1.05,1);acAdd(g,frame,0,0.74,-1.32);
+  var seat=new THREE.Mesh(new THREE.BoxGeometry(0.44,0.85,0.5),acMat(0x4a5240,0.9,0));
+  acAdd(g,seat,0,0.42,-1.95);
+  var headrest=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.4,0.12),acMat(0x4a5240,0.9,0));
+  acAdd(g,headrest,0,1.02,-1.72);
+  /* swept wings + fences */
+  [1,-1].forEach(function(s){
+    var w=planform([[0,-0.9],[s*5.65,1.15],[s*5.65,2.05],[0,1.75]],0.15,silver);
+    w.position.set(0,-0.16,0);g.add(w);
+    var tipBand=new THREE.Mesh(new THREE.BoxGeometry(0.75,0.16,0.95),yellow);
+    tipBand.rotation.y=-s*0.10;acAdd(g,tipBand,s*5.25,-0.20,1.62);
+    [2.8,4.2].forEach(function(x){
+      var fence=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.17,1.15),silverD);
+      acAdd(g,fence,s*x,-0.03,x===2.8?0.62:1.08);
+    });
+    var brake=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.55,0.95),silverD);
+    brake.rotation.y=s*0.06;acAdd(g,brake,s*0.84,-0.05,3.55);
+  });
+  var aileronR=ctrlSurf(g,2.2,0.5,4.3,-0.20,1.95,silver);
+  var aileronL=ctrlSurf(g,2.2,0.5,-4.3,-0.20,1.95,silver);
+  var flapR=ctrlSurf(g,1.9,0.55,1.5,-0.20,1.72,silver);
+  var flapL=ctrlSurf(g,1.9,0.55,-1.5,-0.20,1.72,silver);
+  /* star insignia decals */
+  (function(){
+    var cv=document.createElement("canvas");cv.width=cv.height=256;
+    var c=cv.getContext("2d");
+    c.clearRect(0,0,256,256);
+    c.fillStyle="#1f3a6e";c.fillRect(6,98,72,60);c.fillRect(178,98,72,60);
+    c.fillStyle="#c22e22";c.fillRect(6,98,72,12);c.fillRect(178,98,72,12);
+    c.fillRect(6,146,72,12);c.fillRect(178,146,72,12);
+    c.fillStyle="#1f3a6e";c.beginPath();c.arc(128,128,62,0,7);c.fill();
+    c.fillStyle="#fff";c.beginPath();
+    for(var i=0;i<10;i++){
+      var a=-Math.PI/2+i*Math.PI/5,r=i%2?22:54;
+      var x=128+Math.cos(a)*r,y=128+Math.sin(a)*r;
+      if(i===0)c.moveTo(x,y);else c.lineTo(x,y);
+    }
+    c.closePath();c.fill();
+    c.fillStyle="#c22e22";c.beginPath();c.arc(128,128,13,0,7);c.fill();
+    var tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+    var mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,toneMapped:false,
+      polygonOffset:true,polygonOffsetFactor:-2});
+    [-1,1].forEach(function(s){
+      var decal=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.7),mat);
+      decal.rotation.y=s>0?Math.PI/2:-Math.PI/2;
+      decal.position.set(s*0.99,0.12,1.15);g.add(decal);
+    });
+    var wingDecal=new THREE.Mesh(new THREE.PlaneGeometry(2.4,2.4),mat);
+    wingDecal.rotation.x=-Math.PI/2;wingDecal.rotation.z=0.35;
+    wingDecal.position.set(-3.7,-0.075,1.05);g.add(wingDecal);
+  })();
+  /* tail: swept fin + stabilizer */
+  [1,-1].forEach(function(s){
+    var st=planform([[0,4.3],[s*3.1,5.15],[s*3.1,5.75],[0,5.55]],0.13,silver);
+    st.position.set(0,0.08,0);g.add(st);
+  });
+  var fin=finMesh([[0,0],[1.9,0.05],[1.75,1.85],[0.85,2.05],[0.1,0.8]],0.14,silver);
+  fin.position.set(0.07,0.45,3.75);g.add(fin);
+  var finBand=new THREE.Mesh(new THREE.BoxGeometry(0.17,0.36,1.2),yellow);
+  finBand.rotation.x=-0.12;acAdd(g,finBand,0,1.98,4.95);
+  var elevator=ctrlSurf(g,5.6,0.55,0,0.02,5.58,silver);
+  var rudder=new THREE.Group();rudder.position.set(0,1.35,5.5);g.add(rudder);
+  var rudMesh=new THREE.Mesh(new THREE.BoxGeometry(0.11,1.65,0.62),silverD);
+  rudMesh.position.set(0,0,0.3);rudMesh.castShadow=true;rudder.add(rudMesh);
+  var tailBand=new THREE.Mesh(new THREE.TorusGeometry(0.63,0.06,10,28),yellow);
+  acAdd(g,tailBand,0,0,4.85);
+  /* exhaust */
+  var nozzle=new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.44,0.75,20),metal);
+  nozzle.rotation.x=Math.PI/2;acAdd(g,nozzle,0,0,5.95);
+  var glowMat=new THREE.MeshBasicMaterial({color:0x1c1410,toneMapped:false});
+  var glow=new THREE.Mesh(new THREE.CircleGeometry(0.33,20),glowMat);
+  acAdd(g,glow,0,0,6.33);
+  var pitot=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.016,0.85,6),metal);
+  pitot.rotation.x=Math.PI/2;acAdd(g,pitot,-4.9,-0.28,0.95);
+  var mast=new THREE.Mesh(new THREE.CylinderGeometry(0.015,0.03,0.55,6),dark);
+  mast.position.set(0,1.12,-0.6);mast.rotation.x=0.3;g.add(mast);
+  /* gear */
+  var gearGroup=new THREE.Group();g.add(gearGroup);
+  acWheel(gearGroup,0,-1.66,-4.2,0.32);
+  acWheel(gearGroup,-1.55,-1.52,0.9,0.46);acWheel(gearGroup,1.55,-1.52,0.9,0.46);
+  var noseLeg=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,1.35,8),metal);
+  noseLeg.position.set(0,-1.05,-4.2);noseLeg.rotation.x=0.1;gearGroup.add(noseLeg);
+  [-1,1].forEach(function(s){
+    var leg=new THREE.Mesh(new THREE.CylinderGeometry(0.065,0.065,1.45,8),metal);
+    leg.position.set(s*1.3,-0.95,0.9);leg.rotation.z=s*0.34;gearGroup.add(leg);
+    var door=new THREE.Mesh(new THREE.BoxGeometry(0.04,0.85,0.55),silverD);
+    door.position.set(s*1.02,-0.85,0.9);door.rotation.z=s*0.2;gearGroup.add(door);
+  });
+  var navL=acNav(g,0xff2a2a,-5.68,-0.14,1.6),navR=acNav(g,0x2aff5a,5.68,-0.14,1.6);
+  var strobe=acNav(g,0xffffff,0,0.35,6.15,0.1);
+  var landingLight=new THREE.SpotLight(0xfff2cc,0,260,0.3,0.5,1.2);
+  landingLight.position.set(0,-0.35,-5.2);g.add(landingLight);
+  landingLight.target.position.set(0,-7,-110);g.add(landingLight.target);
+  AIRCRAFT.sabre.parts={group:g,canopy:[canopy,frame],seats:[seat,headrest],wingGroup:null,
+    aileronL:aileronL,aileronR:aileronR,flapL:flapL,flapR:flapR,elevator:elevator,rudder:rudder,
+    gearGroup:gearGroup,navL:navL,navR:navR,strobe:strobe,landingLight:landingLight,
+    update:function(dt,thr){
+      glowMat.color.setHex(thr>0.7?0x9a5416:(thr>0.25?0x4a2c12:0x1c1410));
+    }};
+})();
+
+/* ----- Wright Flyer tribute: wood, cloth, wires, no cockpit ----- */
+(function buildWright(){
+  var g=new THREE.Group();g.visible=false;plane.add(g);
+  var wood=acMat(0x8a6a42,0.85,0),woodD=acMat(0x6b4e2e,0.9,0),
+      wireMat=acMat(0x2c2c2c,0.7,0.3),metal=acMat(0x5a5a52,0.55,0.6),
+      dark=acMat(0x33302a,0.85,0.1);
+  /* ribbed cloth texture */
+  var clothTex=(function(){
+    var cv=document.createElement("canvas");cv.width=512;cv.height=128;
+    var c=cv.getContext("2d");
+    c.fillStyle="#e9e0c9";c.fillRect(0,0,512,128);
+    for(var x=0;x<512;x+=32){
+      c.fillStyle="rgba(150,128,92,.45)";c.fillRect(x,0,4,128);
+      c.fillStyle="rgba(255,252,240,.5)";c.fillRect(x+5,0,9,128);
+    }
+    c.fillStyle="rgba(140,116,80,.35)";c.fillRect(0,18,512,5);c.fillRect(0,104,512,5);
+    for(var i=0;i<500;i++){c.fillStyle="rgba(120,100,70,"+(Math.random()*0.08)+")";
+      c.fillRect(Math.random()*512,Math.random()*128,3,2);}
+    var tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+    tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(0.4,0.6);
+    return tex;
+  })();
+  var cloth=new THREE.MeshStandardMaterial({map:clothTex,roughness:0.95,metalness:0,side:THREE.DoubleSide});
+  function wingSection(w,x,y){
+    var m=new THREE.Mesh(new THREE.BoxGeometry(w,0.075,2.0),cloth);
+    m.position.set(x,y,0);m.castShadow=true;g.add(m);return m;
+  }
+  /* lower wing: center + warping outer panels (the ailerons of 1903) */
+  wingSection(7.6,0,0);
+  function warpPanel(side){
+    var pivot=new THREE.Group();pivot.position.set(side*3.8,0,0);g.add(pivot);
+    var m=new THREE.Mesh(new THREE.BoxGeometry(2.35,0.07,2.0),cloth);
+    m.position.x=side*1.175;m.castShadow=true;pivot.add(m);
+    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.5,12,8),cloth);
+    tip.scale.set(0.35,0.09,2.0);tip.position.x=side*2.35;pivot.add(tip);
+    return pivot;
+  }
+  var aileronR=warpPanel(1),aileronL=warpPanel(-1);
+  /* upper wing */
+  wingSection(7.6,0,1.83);
+  [-1,1].forEach(function(s){
+    var outer=new THREE.Mesh(new THREE.BoxGeometry(2.35,0.07,2.0),cloth);
+    outer.position.set(s*(3.8+1.175),1.83,0);outer.castShadow=true;g.add(outer);
+    var tip=new THREE.Mesh(new THREE.SphereGeometry(0.5,12,8),cloth);
+    tip.scale.set(0.35,0.09,2.0);tip.position.set(s*6.15,1.83,0);g.add(tip);
+  });
+  /* interplane struts + cross wires */
+  var strutXs=[-5.5,-3.7,-2.1,-0.75,0.75,2.1,3.7,5.5];
+  strutXs.forEach(function(x){
+    [-0.72,0.72].forEach(function(z){
+      strutBetween(g,x,0.02,z,x,1.81,z,0.035,wood);
+    });
+  });
+  for(var i=0;i<strutXs.length-1;i++){
+    var x1=strutXs[i],x2=strutXs[i+1];
+    if(x1<0&&x2>0)continue;
+    [-0.72,0.72].forEach(function(z){
+      strutBetween(g,x1,0.05,z,x2,1.78,z,0.011,wireMat);
+      strutBetween(g,x1,1.78,z,x2,0.05,z,0.011,wireMat);
+    });
+  }
+  [-5.5,5.5,-0.75,0.75].forEach(function(x){
+    strutBetween(g,x,0.05,-0.72,x,1.78,0.72,0.011,wireMat);
+    strutBetween(g,x,1.78,-0.72,x,0.05,0.72,0.011,wireMat);
+  });
+  /* front canard (double elevator) */
+  var elevator=new THREE.Group();elevator.position.set(0,0.53,-3.05);g.add(elevator);
+  [-0.25,0.25].forEach(function(dy){
+    var surf=new THREE.Mesh(new THREE.BoxGeometry(3.7,0.055,0.85),cloth);
+    surf.position.y=dy;surf.castShadow=true;elevator.add(surf);
+    [-1,1].forEach(function(s){
+      var tip=new THREE.Mesh(new THREE.SphereGeometry(0.42,10,8),cloth);
+      tip.scale.set(0.3,0.08,1.0);tip.position.set(s*1.85,dy,0);elevator.add(tip);
+    });
+  });
+  [-1,1].forEach(function(s){
+    strutBetween(g,s*0.7,0.05,-0.9,s*1.55,0.53,-3.0,0.03,wood);
+    strutBetween(g,s*0.7,1.78,-0.72,s*1.55,0.62,-3.0,0.011,wireMat);
+    strutBetween(g,s*0.85,-0.85,-2.2,s*1.55,0.45,-3.0,0.011,wireMat);
+  });
+  strutBetween(g,0,0.1,-0.9,0,0.53,-3.05,0.032,wood);
+  /* twin rear rudders */
+  var rudder=new THREE.Group();rudder.position.set(0,0.95,2.75);g.add(rudder);
+  [-0.48,0.48].forEach(function(x){
+    var surf=new THREE.Mesh(new THREE.BoxGeometry(0.055,1.45,0.95),cloth);
+    surf.position.set(x,0,0.42);surf.castShadow=true;rudder.add(surf);
+  });
+  [-1,1].forEach(function(s){
+    strutBetween(g,s*0.7,0.05,0.9,s*0.48,0.55,2.8,0.03,wood);
+    strutBetween(g,s*0.7,1.78,0.72,s*0.48,1.35,2.8,0.011,wireMat);
+    strutBetween(g,s*2.1,0.05,0.72,s*0.48,0.55,2.8,0.011,wireMat);
+  });
+  /* skids (the landing gear of 1903) */
+  var gearGroup=new THREE.Group();g.add(gearGroup);
+  [-0.85,0.85].forEach(function(x){
+    var skid=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.09,4.4),woodD);
+    skid.position.set(x,-0.92,-0.5);skid.castShadow=true;gearGroup.add(skid);
+    var nose=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.09,1.0),woodD);
+    nose.position.set(x,-0.72,-2.95);nose.rotation.x=-0.55;gearGroup.add(nose);
+    [-1.9,-0.6,0.8].forEach(function(z){
+      strutBetween(gearGroup,x,-0.9,z,x*0.82,0.0,z+0.25,0.03,wood);
+    });
+    strutBetween(gearGroup,x,-0.9,1.55,x*0.82,0.0,0.72,0.03,wood);
+  });
+  strutBetween(gearGroup,-0.85,-0.9,-1.9,0.85,-0.9,-1.9,0.028,wood);
+  strutBetween(gearGroup,-0.85,-0.9,0.9,0.85,-0.9,0.9,0.028,wood);
+  /* engine block beside the pilot + fuel tank + radiator */
+  var engine=new THREE.Group();engine.position.set(0.55,0.26,0.12);g.add(engine);
+  var block=new THREE.Mesh(new THREE.BoxGeometry(0.52,0.4,0.88),metal);
+  block.castShadow=true;engine.add(block);
+  for(var ci=0;ci<4;ci++){
+    var cyl=new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.075,0.24,10),dark);
+    cyl.position.set(0,0.3,-0.33+ci*0.22);engine.add(cyl);
+  }
+  var tank=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.14,0.85,12),acMat(0xb8a888,0.5,0.5));
+  tank.rotation.x=Math.PI/2;tank.position.set(0.55,0.92,-0.55);tank.castShadow=true;g.add(tank);
+  strutBetween(g,0.55,0.05,-0.75,0.55,0.85,-0.55,0.025,wood);
+  for(var ri=0;ri<5;ri++){
+    var tube=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,0.62,6),metal);
+    tube.position.set(0.98,0.42,-0.35+ri*0.16);g.add(tube);
+  }
+  /* twin pusher propellers, chain-driven, counter-rotating */
+  var props=[];
+  [-1.95,1.95].forEach(function(x){
+    var prop=new THREE.Group();prop.position.set(x,0.92,1.38);g.add(prop);
+    var hub=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,0.16,10),woodD);
+    hub.rotation.x=Math.PI/2;prop.add(hub);
+    [0,Math.PI/2].forEach(function(a){
+      var blade=new THREE.Mesh(new THREE.BoxGeometry(0.17,2.55,0.045),woodD);
+      blade.rotation.z=a;blade.castShadow=true;prop.add(blade);
+    });
+    props.push(prop);
+    strutBetween(g,x*0.72,0.05,0.72,x,0.92,1.3,0.028,wood);
+    strutBetween(g,x*0.72,1.78,0.72,x,0.92,1.3,0.011,wireMat);
+    strutBetween(g,0.55,0.3,0.45,x,0.92,1.3,0.02,dark);   /* chain tube */
+  });
+  /* prone pilot (hidden in first person, like the canopy) */
+  var pilot=new THREE.Group();pilot.position.set(-0.45,0.16,0.18);g.add(pilot);
+  (function(){
+    var suit=acMat(0x4a4238,0.95,0),skin=acMat(0xd9a37e,0.7,0);
+    var torso=new THREE.Mesh(new THREE.CapsuleGeometry(0.19,0.72,6,12),suit);
+    torso.rotation.x=Math.PI/2-0.16;torso.position.set(0,0.14,-0.05);torso.castShadow=true;pilot.add(torso);
+    var head=new THREE.Mesh(new THREE.SphereGeometry(0.155,16,12),skin);
+    head.position.set(0,0.34,-0.62);head.castShadow=true;pilot.add(head);
+    var cap=new THREE.Mesh(new THREE.SphereGeometry(0.165,16,10,0,Math.PI*2,0,Math.PI*0.55),
+      acMat(0x3a3630,0.9,0));
+    cap.position.copy(head.position);cap.rotation.x=-0.35;pilot.add(cap);
+    [-1,1].forEach(function(s){
+      strutBetween(pilot,s*0.20,0.20,-0.38,s*0.13,0.02,-0.95,0.055,suit);
+      var leg=new THREE.Mesh(new THREE.CapsuleGeometry(0.085,0.62,5,10),suit);
+      leg.rotation.x=Math.PI/2;leg.position.set(s*0.11,0.06,0.62);leg.castShadow=true;pilot.add(leg);
+      var boot=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.09,0.26),dark);
+      boot.position.set(s*0.11,0.08,1.05);pilot.add(boot);
+    });
+  })();
+  /* hip cradle + control lever + anemometer + tachometer (seen in first person) */
+  var cradle=new THREE.Group();cradle.position.set(-0.45,0.09,0.42);g.add(cradle);
+  (function(){
+    var base=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.05,0.72),woodD);
+    base.castShadow=true;cradle.add(base);
+    [-1,1].forEach(function(s){
+      var rail=new THREE.Mesh(new THREE.BoxGeometry(0.045,0.13,0.72),wood);
+      rail.position.set(s*0.24,0.08,0);cradle.add(rail);
+    });
+  })();
+  var lever=new THREE.Group();lever.position.set(-0.45,0.08,-0.74);g.add(lever);
+  (function(){
+    var rod=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.026,0.46,8),woodD);
+    rod.position.y=0.23;rod.castShadow=true;lever.add(rod);
+    var knob=new THREE.Mesh(new THREE.SphereGeometry(0.04,12,10),wood);
+    knob.position.y=0.48;lever.add(knob);
+  })();
+  var anemometer=new THREE.Group();anemometer.position.set(-0.88,0.42,-0.88);g.add(anemometer);
+  (function(){
+    strutBetween(g,-0.88,0.02,-0.88,-0.88,0.42,-0.88,0.018,wood);
+    for(var i=0;i<4;i++){
+      var a=i*Math.PI/2;
+      var arm=new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008,0.24,5),metal);
+      arm.rotation.z=Math.PI/2;arm.rotation.y=-a;
+      arm.position.set(Math.cos(a)*0.11,Math.sin(a)*0.11,0);
+      arm.rotation.set(0,0,a+Math.PI/2);anemometer.add(arm);
+      var cup=new THREE.Mesh(new THREE.SphereGeometry(0.045,10,8,0,Math.PI),
+        acMat(0xb8a888,0.5,0.5));
+      cup.position.set(Math.cos(a)*0.22,Math.sin(a)*0.22,0);
+      cup.rotation.z=a+Math.PI/2;anemometer.add(cup);
+    }
+  })();
+  (function(){ /* tachometer + stopwatch on a little board */
+    var board=new THREE.Mesh(new THREE.BoxGeometry(0.27,0.19,0.03),woodD);
+    board.position.set(-0.10,0.38,-0.90);board.rotation.x=-0.35;g.add(board);
+    var cv=document.createElement("canvas");cv.width=128;cv.height=128;
+    var c=cv.getContext("2d");
+    c.fillStyle="#f4f1e6";c.beginPath();c.arc(64,64,60,0,7);c.fill();
+    c.strokeStyle="#33302a";c.lineWidth=4;c.beginPath();c.arc(64,64,57,0,7);c.stroke();
+    for(var i=0;i<12;i++){var a=i/12*Math.PI*2;
+      c.beginPath();c.moveTo(64+Math.sin(a)*46,64-Math.cos(a)*46);
+      c.lineTo(64+Math.sin(a)*54,64-Math.cos(a)*54);c.stroke();}
+    c.fillStyle="#33302a";c.font="800 19px Arial";c.textAlign="center";
+    c.fillText("RPM",64,92);
+    c.strokeStyle="#c22e22";c.lineWidth=5;c.beginPath();
+    c.moveTo(64,64);c.lineTo(64+Math.sin(2.2)*42,64-Math.cos(2.2)*42);c.stroke();
+    var tex=new THREE.CanvasTexture(cv);tex.colorSpace=THREE.SRGBColorSpace;
+    var face=new THREE.Mesh(new THREE.CircleGeometry(0.068,24),
+      new THREE.MeshBasicMaterial({map:tex,toneMapped:false}));
+    face.position.set(-0.165,0.395,-0.878);face.rotation.x=-0.35;g.add(face);
+    var watch=new THREE.Mesh(new THREE.CylinderGeometry(0.038,0.038,0.02,18),
+      acMat(0xc8b888,0.35,0.8));
+    watch.rotation.x=Math.PI/2-0.35;watch.position.set(-0.015,0.38,-0.885);g.add(watch);
+  })();
+  var streamer=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.07),
+    new THREE.MeshBasicMaterial({color:0xc22e22,side:THREE.DoubleSide,toneMapped:false}));
+  streamer.position.set(-0.75,1.62,-0.95);g.add(streamer);
+  var flapDummyL=new THREE.Group(),flapDummyR=new THREE.Group();
+  g.add(flapDummyL);g.add(flapDummyR);
+  var navL=acNav(g,0x8a6a42,-6.15,0.05,0,0.07),navR=acNav(g,0x8a6a42,6.15,0.05,0,0.07);
+  var strobe=acNav(g,0xc8b888,0,1.72,3.2,0.06);
+  var landingLight=new THREE.SpotLight(0xfff2cc,0,60,0.3,0.5,1.2);
+  landingLight.position.set(0,0.5,-2);g.add(landingLight);
+  landingLight.target.position.set(0,-4,-40);g.add(landingLight.target);
+  AIRCRAFT.wright.parts={group:g,canopy:[],seats:[pilot],wingGroup:null,
+    aileronL:aileronL,aileronR:aileronR,flapL:flapDummyL,flapR:flapDummyR,
+    elevator:elevator,rudder:rudder,gearGroup:gearGroup,
+    navL:navL,navR:navR,strobe:strobe,landingLight:landingLight,
+    update:function(dt,thr){
+      var spin=dt*(3+thr*58+(S?S.speed*1.1:0));
+      props[0].rotation.z-=spin;props[1].rotation.z+=spin;
+      lever.rotation.x=lastInput.pitch*0.38;
+      cradle.position.x=-0.45+lastInput.roll*0.15;
+      anemometer.rotation.z-=dt*(2+(S?S.speed*2.4:0));
+      streamer.rotation.y=Math.sin(performance.now()*0.012)*0.45-thr*0.35;
+      engine.position.y=0.26+Math.sin(performance.now()*0.09)*0.006*thr;
+    }};
+})();
+
 /* light trainer parts = the original build */
 AIRCRAFT.light.parts={group:airframe,canopy:[canopyMesh,canopyFrame],seats:origSeats,wingGroup:wingGroup,
   aileronL:aileronL,aileronR:aileronR,flapL:flapL,flapR:flapR,elevator:elevator,rudder:rudder,
@@ -6547,6 +7487,15 @@ AIRCRAFT.light.parts={group:airframe,canopy:[canopyMesh,canopyFrame],seats:origS
     propBlur.material.opacity=clamp(rpm*1.1-0.15,0,0.34);
   }};
 
+function setRingCourse(course){
+  course.forEach(function(pt,i){
+    var r=rings[i];if(!r)return;
+    r.pos.set(pt[0],pt[1],pt[2]);
+    r.grp.position.copy(r.pos);
+    var next=course[(i+1)%course.length];
+    r.grp.lookAt(next[0],pt[1],next[2]);
+  });
+}
 function selectAircraft(id){
   if(!AIRCRAFT[id])return;
   currentAircraft=id;
@@ -6559,7 +7508,24 @@ function selectAircraft(id){
   navL=p.navL;navR=p.navR;strobe=p.strobe;landingLight=p.landingLight;
   wingGroup=p.wingGroup;
   GEAR_H=spec.gearH;ringScale=spec.ringScale;
+  setRingCourse(spec.course||RING_COURSE);
   if(setCockpitAircraft)setCockpitAircraft(spec);
+  if(typeof setTimeOfDay==="function"&&typeof timeMode!=="undefined"&&timeMode)setTimeOfDay(timeMode);
+  /* per-aircraft control labels: the Wright Flyer has no flaps or gear to toggle */
+  $("btnFlap").textContent=spec.noFlap?"無襟翼":"襟翼 F";
+  $("btnGear").textContent=spec.noGear?"滑橇":"起落架 G";
+  $("btnFlap").classList.toggle("disabled",!!spec.noFlap);
+  $("btnGear").classList.toggle("disabled",!!spec.noGear);
+  $("lightGear").textContent=spec.noGear?"滑橇":"起落架";
+  $("lightFlap").textContent=spec.noFlap?"無襟翼":"襟翼";
+  var viewLabels=spec.viewLabels||["前方","儀表板","左窗","右窗","控制台"];
+  Array.prototype.forEach.call(document.querySelectorAll(".viewBtn"),function(b,i){
+    if(viewLabels[i])b.textContent=viewLabels[i];
+  });
+  $("lookHint").textContent=spec.lookHint||"拖曳畫面環顧座艙 · 點數字標籤認識儀表";
+  $("learnTitle").textContent=spec.learnTitle||"先認識這 8 個就夠了";
+  $("learnIntro").textContent=spec.learnIntro||
+    "真實飛機的面板還有更多開關與系統，這裡先挑最常用、最值得先懂的。點任一項，鏡頭會轉過去並打開說明。";
   Array.prototype.forEach.call(document.querySelectorAll(".acCard"),function(b){
     b.classList.toggle("on",b.getAttribute("data-ac")===id);
   });
@@ -6568,7 +7534,8 @@ function selectAircraft(id){
   });
   $("acDetail").textContent=spec.detail;
   $("menuFoot").textContent=spec.name+"：起飛約 "+liftKt()+" 節 · 失速約 "+stallKt()+
-    " 節（放襟翼更低）· 飛行中點儀表標籤會先暫停，讓你安心看完再飛。";
+    " 節"+(spec.noFlap?"（沒有襟翼，就是這個速度）":"（放襟翼更低）")+
+    " · 飛行中點儀表標籤會先暫停，讓你安心看完再飛。";
   if(typeof updateLearnUI==="function")updateLearnUI();
 }
 Array.prototype.forEach.call(document.querySelectorAll(".acCard"),function(b){
@@ -6611,7 +7578,7 @@ function setTimeOfDay(mode){
   scene.fog.color.setHex(P.fog);
   renderer.toneMappingExposure=P.exp;
   edgeLightMat.emissiveIntensity=P.edge;
-  landingLight.intensity=P.land;
+  landingLight.intensity=curAC().noLandingLight?0:P.land;
   sea.material.color.setHex(P.sea);
   if(window.__stars)window.__stars.material.opacity=P.stars;
 }
@@ -6708,48 +7675,48 @@ function cardinal(hd){
   return names[Math.round(hd/45)%8];
 }
 var LESSONS=[
- {id:"asi",title:"空速表",en:"AIRSPEED INDICATOR",anchor:[-0.52,0.62,-1.42],look:{yaw:-0.28,pitch:-0.34},
-  what:"顯示飛機穿過空氣的速度，單位是「節」（kt，1 節＝每小時 1 海里，約 1.85 公里）。它量的不是對地速度，而是機翼感受到的氣流——升力就是靠這個氣流產生的，所以空速太低，機翼就撐不住飛機。",
-  how:["綠弧是正常飛行範圍，黃弧只在平穩空氣中短暫使用，紅線是絕對不可超過的速度。","白弧是放下襟翼時的安全範圍。","這架{ac}約 {liftKt} 節可以起飛，低於約 {stallKt} 節（沒放襟翼時）就會失速。機翼越小、飛機越重，這兩個數字就越高。"],
-  tryIt:"推油門加速時盯著它看：速度爬過 {liftKt} 節，才拉桿起飛。",
+ {id:"asi",title:"空速表",en:"AIRSPEED · PFD 左側速度帶",anchor:[-0.74,0.66,-1.42],look:{yaw:-0.28,pitch:-0.36},
+  what:"左邊螢幕（PFD）左側的垂直速度帶，顯示飛機穿過空氣的速度，單位是「節」（kt，1 節＝每小時 1 海里，約 1.85 公里）。它量的不是對地速度，而是機翼感受到的氣流——升力就是靠這個氣流產生的，所以空速太低，機翼就撐不住飛機。現代玻璃座艙把以前一整排指針儀表，整合進這一面螢幕。",
+  how:["速度帶會上下捲動，中間白框裡的數字就是現在的空速。","綠色帶是正常飛行範圍，黃色帶只在平穩空氣中短暫使用，紅色帶是失速區。","白色小帶是放下襟翼時的安全範圍。","這架{ac}約 {liftKt} 節可以起飛，低於約 {stallKt} 節（沒放襟翼時）就會失速。機翼越小、飛機越重，這兩個數字就越高。"],
+  tryIt:"推油門加速時盯著速度帶看：數字爬過 {liftKt} 節，才拉桿起飛。",
   live:function(){var kt=Math.round(S.speed*1.944);return "現在空速 "+kt+" 節"+(S.grounded?"（還在地面）":kt<stallKt()?" — 接近失速，推油門、微微低頭！":" — 在安全範圍內")},
   q:"空速掉到接近失速時，正確做法是？",
   opts:["推油門，並微微低頭讓速度回來","用力拉桿抬頭，把機頭拉高","收起襟翼減少阻力"],ans:0,
   explain:"對！失速是氣流撐不住機翼，要先把速度找回來：加油門＋低頭增速，抬頭只會更慢。"},
- {id:"att",title:"姿態儀",en:"ATTITUDE INDICATOR",anchor:[-0.23,0.62,-1.42],look:{yaw:-0.05,pitch:-0.34},
-  what:"也叫人工地平儀。藍色是天空、棕色是地面，中間的黃色小飛機符號就是你。雲裡或夜裡看不到真地平線時，飛行員就靠它知道機頭是抬是低、機翼有沒有傾斜。",
-  how:["黃色符號在地平線之上＝抬頭爬升姿勢；沉到棕色區＝低頭俯衝。","地平線傾斜＝機翼傾斜（坡度），傾斜就會轉彎。","白色橫線是俯仰刻度，大約每格 10 度。"],
+ {id:"att",title:"姿態儀",en:"ATTITUDE · PFD 中央",anchor:[-0.52,0.66,-1.42],look:{yaw:-0.13,pitch:-0.36},
+  what:"PFD 中央的藍棕畫面就是姿態儀（人工地平儀）：藍色是天空、棕色是地面，黃色符號就是你。雲裡或夜裡看不到真地平線時，飛行員就靠它知道機頭是抬是低、機翼有沒有傾斜。粉紅色十字是飛行指引（Flight Director），會跟著你的操縱輸入移動。",
+  how:["黃色符號在地平線之上＝抬頭爬升姿勢；沉到棕色區＝低頭俯衝。","地平線傾斜＝機翼傾斜（坡度），傾斜就會轉彎；上方黃色小三角是坡度指標。","白色橫線是俯仰刻度，每格 10 度。"],
   tryIt:"輕推駕駛桿左右傾斜，看地平線跟著歪；再抬頭、低頭，看藍棕比例變化。",
   live:function(){return "現在俯仰 "+Math.round(S.pitch*RAD)+"° · 坡度 "+Math.round(Math.abs(S.roll)*RAD)+"°"+(Math.abs(S.roll)>0.08?(S.roll>0?"（向右傾斜轉彎中）":"（向左傾斜轉彎中）"):"（機翼放平）")},
   q:"姿態儀上棕色佔了大半畫面，代表？",
   opts:["機頭朝下，正在俯衝","機頭朝上，正在爬升","飛機正在轉彎"],ans:0,
   explain:"沒錯。棕色是地面，佔越多表示機頭壓得越低；藍色佔多則是抬頭。"},
- {id:"alt",title:"高度表",en:"ALTIMETER",anchor:[0.06,0.62,-1.42],look:{yaw:0.18,pitch:-0.34},
-  what:"靠測量外面的氣壓來推算高度：飛得越高，氣壓越低。真實飛機用「英尺」（ft），長針轉一圈是 1,000 英尺，短針指出千位數。起飛前飛行員會先校準當地氣壓（QNH），讀數才準。",
-  how:["長針指到 5＝500 英尺；短針在 1 和 2 之間＝一千多英尺。","1 米約等於 3.28 英尺，這個遊戲其他地方用米，換算一下就對得起來。","氣壓會隨天氣變，所以高度表要定期校準，不是裝好就不用管。"],
-  tryIt:"爬升時看長針順時針轉；下降時逆時針轉。試著保持在 120 米（約 400 英尺）平飛。",
+ {id:"alt",title:"高度表",en:"ALTITUDE · PFD 右側高度帶",anchor:[-0.30,0.66,-1.42],look:{yaw:0.02,pitch:-0.36},
+  what:"PFD 右側的高度帶，靠測量外面的氣壓推算高度：飛得越高，氣壓越低。真實飛機用「英尺」（ft），起飛前飛行員會先校準當地氣壓（QNH），讀數才準。以前這是一顆三針指針表，現在變成會捲動的數字帶。",
+  how:["中間白框裡的數字就是現在高度（英尺），刻度每 200 英尺標一次。","1 米約等於 3.28 英尺，這個遊戲其他地方用米，換算一下就對得起來。","氣壓會隨天氣變，所以高度表要定期校準，不是裝好就不用管。"],
+  tryIt:"爬升時看高度帶往下捲、數字變大；試著保持在 120 米（約 400 英尺）平飛。",
   live:function(){var m=Math.max(0,Math.round(S.pos.y-GEAR_H));return "現在高度 "+m+" 米 ≈ "+Math.round(m*3.281)+" 英尺"},
   q:"高度表主要是靠什麼測高度？",
   opts:["外面的氣壓","GPS 衛星","外面的溫度"],ans:0,
   explain:"對，是氣壓。GPS 也能給高度，但傳統高度表和航管用的高度都以氣壓為準。"},
- {id:"hdg",title:"航向儀",en:"HEADING INDICATOR",anchor:[-0.23,0.30,-1.42],look:{yaw:-0.05,pitch:-0.52},
-  what:"告訴你機頭正對著哪個方向：0°（360°）是正北、90° 正東、180° 正南、270° 正西。轉盤會跟著轉，最上方黃色記號指到的數字就是現在的航向。",
+ {id:"hdg",title:"航向儀",en:"HEADING · PFD 下方航向帶",anchor:[-0.52,0.34,-1.42],look:{yaw:-0.13,pitch:-0.55},
+  what:"PFD 下方的航向帶，告訴你機頭正對著哪個方向：0°（360°）是正北、90° 正東、180° 正南、270° 正西。航向帶會左右捲動，中間黃框裡的數字就是現在的航向；右邊 MFD 地圖也會跟著轉，永遠把機頭方向朝上。",
   how:["跑道編號就是航向除以 10：36 號跑道代表起飛方向約 360°（向北）。","航向是機頭方向，不一定等於實際移動方向——側風會把飛機吹偏。","它通常和磁羅盤搭配使用，要定期對正。"],
-  tryIt:"傾斜轉彎時看轉盤轉動；試著轉到 90°（正東）再把機翼放平。",
+  tryIt:"傾斜轉彎時看航向帶捲動、MFD 地圖跟著轉；試著轉到 90°（正東）再把機翼放平。",
   live:function(){var hd=Math.round(headingDeg());return "現在航向 "+("00"+(hd===0?360:hd)).slice(-3)+"°（朝"+cardinal(hd)+"）"},
   q:"「36 號跑道」代表起飛方向大約是？",
   opts:["360°，向北","36°，東北偏北","180°，向南"],ans:0,
   explain:"答對了。跑道編號＝航向去掉個位數，36 就是約 360° 向北；同一條跑道反方向就是 18 號。"},
- {id:"vsi",title:"垂直速度表",en:"VERTICAL SPEED INDICATOR",anchor:[0.06,0.30,-1.42],look:{yaw:0.18,pitch:-0.52},
-  what:"顯示你爬升或下降得有多快，單位是英尺／分鐘（fpm）。指針在左邊 0 的位置是平飛，往上偏是爬升，往下偏是下降。它反應會慢半拍，所以飛行員會搭配高度表一起看。",
-  how:["小飛機爬升常見 500–1,000 fpm。","降落時希望下降率在約 600 fpm（約 3 米／秒）以內，越小越平穩。","指針往下衝很快又接近地面，就是要立刻改平的訊號。"],
+ {id:"vsi",title:"垂直速度表",en:"VERTICAL SPEED · PFD 右緣",anchor:[-0.22,0.50,-1.42],look:{yaw:0.08,pitch:-0.42},
+  what:"PFD 右緣的小三角標記，顯示你爬升或下降得有多快。標記在中間是平飛，往上是爬升、往下是下降，PFD 左下角也有數字（米／秒）。它反應會慢半拍，所以飛行員會搭配高度帶一起看。",
+  how:["小飛機爬升常見每秒 3–5 米。","降落時希望下降率在約 3 米／秒以內，越小越平穩。","標記往下衝很快又接近地面，就是要立刻改平的訊號。"],
   tryIt:"下降進場時盯著它，把下降率控制在 3 米／秒以內再著地。",
   live:function(){var fpm=Math.round(S.vspeed*196.85);return "現在垂直速度 "+(S.vspeed>=0?"+":"")+S.vspeed.toFixed(1)+" 米／秒 ≈ "+fpm+" 英尺／分鐘"},
   q:"降落時垂直速度表指針往下偏很多，代表？",
   opts:["下降太快，要收小下降率","爬升太快","速度太快"],ans:0,
   explain:"對。下降率太大著地會很重甚至損壞起落架，要加一點油門或拉平把下降率收小。"},
  {id:"thr",title:"油門",en:"THROTTLE",anchor:[0.02,0.12,-0.92],look:{yaw:0.35,pitch:-0.58},
-  what:"中央控制台的黑色手柄就是油門，往前推增加發動機功率（看右邊轉速表 RPM 上升），往後拉減少。注意：油門控制的是「推力」，不是直接控制速度——速度是推力、阻力和重力拉扯的結果。",
+  what:"中央控制台的黑色手柄就是油門，往前推增加發動機功率（看 MFD 上的 RPM 弧形表和面板右邊的轉速表上升），往後拉減少。注意：油門控制的是「推力」，不是直接控制速度——速度是推力、阻力和重力拉扯的結果。",
   how:["起飛用全油門，巡航收一點省油，降落時用小油門控制下降。","抬頭爬升時就算全油門，速度還是會掉，因為重力在往後拉。","紅色手柄是混合比（油氣比例），藍色是螺旋槳轉速，這裡先認識就好。"],
   tryIt:"在地面推推看油門：聽發動機聲、看轉速表和螺旋槳，但飛機被煞車擋著不會動。飛行時再感覺速度怎麼跟著變。",
   live:function(){return "現在油門 "+Math.round(S.throttle*100)+"% · "+(curAC().engine==="n1"?"發動機 N1 約 "+Math.round(18+S.throttle*86)+"%":"發動機約 "+Math.round(600+S.throttle*1850)+" RPM")},
@@ -6765,8 +7732,8 @@ var LESSONS=[
   opts:["向左轉駕駛軛，讓機翼向左傾斜","只用力踩左踏板","把油門推到底"],ans:0,
   explain:"對！飛機靠傾斜機翼轉彎，方向舵踏板只是輔助協調。"},
  {id:"flap",title:"襟翼與起落架",en:"FLAPS & LANDING GEAR",anchor:[0.72,0.30,-1.42],look:{yaw:0.55,pitch:-0.44},
-  what:"襟翼是機翼後緣可放下的板子，放下後升力變大、阻力也變大，所以能用更慢的速度飛行，適合起飛和降落。起落架收起可減少阻力，但降落前一定要放下——面板上三個綠燈全亮，才代表三支輪子都放下鎖好了。",
-  how:["放襟翼（F）：失速速度降低，降落可以飛得更慢更穩。","收起落架（G）：巡航阻力小、飛得快；但低空下降時沒放下會有警告。","三個綠燈＝前輪＋兩支主輪都就定位，少一個都不能安心降落。"],
+  what:"襟翼是機翼後緣可放下的板子，放下後升力變大、阻力也變大，所以能用更慢的速度飛行，適合起飛和降落。起落架收起可減少阻力，但降落前一定要放下——面板右邊三個綠燈全亮、MFD 上顯示「起落架 ▼ 放下」，才代表三支輪子都放下鎖好了。",
+  how:["放襟翼（F）：失速速度降低，降落可以飛得更慢更穩；PFD 上方也會亮 FLAP 提示。","收起落架（G）：巡航阻力小、飛得快；但低空下降時沒放下會有警告。","三個綠燈＝前輪＋兩支主輪都就定位，少一個都不能安心降落。"],
   tryIt:"按 F 放襟翼看指示和機翼後緣；起飛後按 G 收起落架，看三個綠燈熄滅，降落前再放下。",
   live:function(){return "現在襟翼 "+(S.flaps?"已放下":"收起")+" · 起落架 "+(S.gear?"已放下（三綠燈）":"已收起")},
   q:"降落前放下襟翼的好處是？",
@@ -6776,6 +7743,9 @@ var LESSONS=[
 /* per-aircraft lesson wording: same 8 instruments, different details */
 var LESSON_OVERRIDES={
  fighter:{
+  att:{what:"PFD 中央的藍棕畫面是姿態儀，黃色符號就是你，粉紅十字是飛行指引。戰鬥機還多了一片抬頭顯示器（HUD）：把姿態梯、速度和高度投射在眼前玻璃上，眼睛不用離開外面就能飛——這是軍用機先發明、後來民航機也學去的技術。",
+   how:["黃色符號在地平線之上＝抬頭爬升；沉到棕色區＝低頭俯衝。","抬頭看 HUD：綠色橫線是俯仰梯，中央圓圈是速度向量（飛機真正移動的方向）。","地平線傾斜＝機翼傾斜，傾斜就會轉彎。"],
+   tryIt:"抬頭看 HUD 的綠色俯仰梯，再低頭對照 PFD，兩邊說的是同一件事。"},
   thr:{what:"中央控制台的黑色手柄是油門，往前推增加噴射發動機推力，看右邊 N1 表（風扇轉速百分比）上升。推到底會點燃後燃器——往排氣裡再噴油燃燒，推力暴增但超耗油，機尾會噴出火焰。",
    how:["起飛可以用後燃器加速，巡航收油門省油。","N1 是噴射機看發動機功率的主要指標，不像螺旋槳機看 RPM。","抬頭爬升時就算全油門，速度還是會掉，因為重力在往後拉。"],
    tryIt:"在地面把油門推到底，看 N1 衝高、聽發動機聲；起飛後切到追隨視角，看後燃器火焰。"},
@@ -6791,6 +7761,80 @@ var LESSON_OVERRIDES={
   yoke:{what:"你面前這個像方向盤的東西叫駕駛軛（yoke），客機有兩個——左邊機長、右邊副駕駛，動作會同步。往後拉機頭抬起、往前推機頭低下；左右轉讓機翼傾斜，飛機靠傾斜來轉彎。客機慣性大，輸入要提前、幅度要小。",
    how:["拉桿＝抬頭，推桿＝低頭，動作小而穩，給飛機時間反應。","想左轉：向左轉軛讓左翼下沉，傾斜後航向自然改變，再轉回來放平。","腳下踏板是方向舵，輔助轉彎和地面滑行轉向。"],
    tryIt:"動動左下駕駛桿（或 W A S D），看兩個駕駛軛一起拉、推、轉。"}
+ },
+ sabre:{
+  asi:{en:"AIRSPEED INDICATOR · 指針表",anchor:[-0.52,0.62,-1.42],look:{yaw:-0.28,pitch:-0.34},
+   what:"1949 年沒有螢幕，空速是一顆機械指針表，靠機翼上的皮托管量氣流壓力。單位是「節」（kt）。它量的不是對地速度，而是機翼感受到的氣流——升力就是靠這個氣流產生的。",
+   how:["綠弧是正常飛行範圍，黃弧只在平穩空氣中短暫使用，紅線不可超過。","白弧是放下襟翼時的安全範圍。","軍刀機約 {liftKt} 節起飛，低於約 {stallKt} 節（沒放襟翼）失速——比輕航機高很多，因為它的機翼小、又是後掠翼。"],
+   tryIt:"推油門加速，看指針爬過 {liftKt} 節再拉桿；注意噴射發動機反應比螺旋槳慢半拍。"},
+  att:{en:"ATTITUDE INDICATOR · 陀螺儀",anchor:[-0.23,0.62,-1.42],look:{yaw:-0.05,pitch:-0.34},
+   what:"姿態儀靠一顆高速旋轉的陀螺保持水平，藍色是天空、棕色是地面，黃色小飛機符號就是你。陀螺要靠發動機的真空或電力驅動，起飛前要等它轉速穩定——現代螢幕裡的姿態則來自雷射陀螺，原理一樣、可靠得多。",
+   how:["黃色符號在地平線之上＝抬頭；沉到棕色區＝低頭俯衝。","地平線傾斜＝機翼傾斜，傾斜就會轉彎。","上方小三角是坡度指標，白色橫線每格約 10 度。"],
+   tryIt:"左右傾斜看地平線歪斜；抬頭看遮光板上的瞄準具，那是打機砲用的，不用來飛。"},
+  alt:{en:"ALTIMETER · 三針高度表",anchor:[0.06,0.62,-1.42],look:{yaw:0.18,pitch:-0.34},
+   what:"靠測量外面的氣壓推算高度：飛得越高氣壓越低。長針轉一圈是 1,000 英尺，短針指出千位數。起飛前要先校準當地氣壓（QNH），讀數才準。",
+   how:["長針指到 5＝500 英尺；短針在 1 和 2 之間＝一千多英尺。","1 米約 3.28 英尺。","氣壓隨天氣變，高度表要定期校準。"],
+   tryIt:"爬升看長針順時針轉；保持 120 米（約 400 英尺）平飛看看。"},
+  hdg:{en:"HEADING INDICATOR · 航向陀螺",anchor:[-0.23,0.30,-1.42],look:{yaw:-0.05,pitch:-0.52},
+   what:"告訴你機頭對著哪個方向：360° 正北、90° 正東、180° 正南、270° 正西。轉盤跟著轉，最上方黃色記號指到的就是現在航向。它靠陀螺工作，會慢慢漂移，飛行員要定期對照磁羅盤修正。",
+   tryIt:"傾斜轉彎看轉盤轉動；試著轉到 90°（正東）再放平機翼。"},
+  vsi:{en:"VERTICAL SPEED · 指針表",anchor:[0.06,0.30,-1.42],look:{yaw:0.18,pitch:-0.52},
+   what:"顯示爬升或下降多快，單位英尺／分鐘（fpm）。指針在左邊 0 是平飛，往上爬升、往下下降。機械式垂直速度表反應慢半拍，要搭配高度表看。",
+   how:["爬升常見 500–1,000 fpm，軍刀機可以爬得快得多。","降落希望下降率在約 600 fpm（3 米／秒）以內。","指針往下衝又接近地面，要立刻改平。"]},
+  thr:{what:"中央控制台的黑色手柄是油門，往前推增加噴射發動機推力，看右邊 N1 表上升。軍刀機沒有後燃器，而且早期噴射發動機「脾氣」很慢：推了油門，推力要等幾秒才跟上，所以所有動作都要提前。",
+   how:["起飛全油門，巡航收一點，降落用小油門控制下降。","N1 是噴射機看功率的主要指標。","低空低速時突然大推油門，發動機還沒醒過來——提前量就是保命量。"],
+   tryIt:"在地面推推油門，感覺 N1 上升的遲滯；起飛後切追隨視角，看機頭進氣口和後掠翼。"},
+  yoke:{title:"操縱桿與瞄準具",en:"CONTROL STICK & GUNSIGHT",
+   what:"軍刀機用中央操縱桿：拉桿抬頭、推桿低頭、左右扳讓機翼傾斜轉彎。遮光板上那片玻璃是瞄準具，飛行員透過它瞄準機頭兩側的六挺機砲——在這個遊戲裡我們只飛行，不開火。座椅後方是裝甲靠枕，面板上還有紅色彈射座椅警告牌。",
+   how:["拉桿＝抬頭，推桿＝低頭，動作小而穩。","左轉：向左扳桿讓左翼下沉，傾斜後航向自然改變。","腳踏板是方向舵，輔助轉彎與地面轉向。"],
+   tryIt:"動動駕駛桿看中央操縱桿跟著傾；抬頭透過瞄準具看跑道，感受 1949 年飛行員的視野。"},
+  flap:{what:"襟翼放下後升力變大、阻力也變大，能用更慢的速度降落。軍刀機機身兩側還有減速板（speed brake），專門在俯衝時煞車。起落架降落前一定要放下，三個綠燈全亮才代表鎖好。",
+   how:["放襟翼（F）：失速速度降低，進場更慢更穩。","收起落架（G）：阻力小、飛得快；低空沒放下會有警告。","三綠燈＝前輪＋兩主輪就定位。"]}
+ },
+ wright:{
+  asi:{title:"風速計與碼錶",en:"ANEMOMETER & STOPWATCH",anchor:[-0.88,0.58,-0.88],look:{yaw:-0.35,pitch:-0.28},
+   what:"1903 年沒有空速表。萊特兄弟在前翼支柱上裝了一個風速計（會轉的小風杯），再配一支碼錶：飛完一段距離，用時間和風速推算自己飛多快。你左前方那個轉個不停的小東西就是它。",
+   how:["風杯轉得越快，代表迎面氣流越強、空速越高。","這台原型機約 {liftKt} 節就能離地，最高也只有約 33 節——比現在高速公路上的車還慢。","低於約 {stallKt} 節機翼撐不住，會失速下墜。"],
+   tryIt:"推油門加速，看風速計越轉越快；到 {liftKt} 節左右拉槓桿，讓前翼把機頭抬起來。"},
+  att:{title:"地平線與前翼",en:"HORIZON & CANARD",anchor:[-0.45,0.78,-2.6],look:{yaw:-0.02,pitch:-0.06},
+   what:"沒有姿態儀，飛行員直接看真正的地平線，還有前方那片前翼（canard）當參考：前翼在地平線之上就是抬頭，沉下去就是低頭。萊特兄弟把升降舵放在前面，是他們和現代飛機最不一樣的地方之一。",
+   how:["拉槓桿＝前翼上抬、機頭跟著抬；推槓桿＝低頭。","左右傾斜靠「機翼翹曲」：臀部搖籃拉鋼索，讓一邊翼尖扭轉。","這台飛機先天不穩定，隨時要小修正——這正是萊特兄弟想要的操控感。"],
+   tryIt:"輕推駕駛桿左右，看翼尖翹曲、地平線傾斜；動作要慢，它反應很鈍。"},
+  alt:{title:"沒有高度表",en:"NO ALTIMETER",anchor:[-1.7,0.15,-1.9],look:{yaw:-0.72,pitch:-0.38},
+   what:"原型機沒有高度表，高度全靠眼睛看地面：跑道變小、樹變矮，就是在爬升。1903 年第一次飛行只飛了 12 秒、離地約 3 米——「飛起來」本身就是成就。",
+   how:["看地面物體的大小和移動速度，判斷高低與升降。","這個遊戲左上角的高度數字是給你的輔助，1903 年的飛行員沒有。","教學目標只要爬到 30 米，已經比萊特兄弟飛得高很多了。"],
+   tryIt:"起飛後低頭看跑道縮小，再抬頭看前翼對著地平線，感受靠眼睛飛的感覺。",
+   q:"1903 年的飛行員怎麼知道自己飛多高？",
+   opts:["看地面物體的大小，靠眼睛判斷","看氣壓高度表","看 GPS"],ans:0,
+   explain:"對，原型機沒有高度表。氣壓高度表是後來才裝上飛機的。"},
+  hdg:{title:"沒有羅盤，靠地標",en:"NO COMPASS · LANDMARKS",anchor:[0.9,0.95,-2.8],look:{yaw:0.38,pitch:-0.02},
+   what:"原型機也沒有羅盤，方向靠地標：跑道、塔台、城市、海岸線。36 號跑道代表向北（360°）起飛，這個規矩到今天還在用。",
+   how:["起飛方向是正北，跑道編號 36 就是航向 360° 除以 10。","轉彎後認地標：機場在左邊還是右邊，決定怎麼飛回去。","現代飛機的航向帶和地圖，就是把這件事自動化了。"],
+   tryIt:"轉個彎後找找機場和城市在哪個方向，再把機翼放平。"},
+  vsi:{title:"升降靠感覺",en:"CLIMB & SINK BY FEEL",anchor:[-0.15,0.68,-2.9],look:{yaw:0.12,pitch:-0.12},
+   what:"沒有垂直速度表，爬升或下降靠座椅的感覺、風聲和前翼的角度判斷。原型機爬升很慢，每秒大約 1–2 米，急拉槓桿只會失速。",
+   how:["機頭抬太高、速度掉下來，就是要失速的前兆。","下降進場時保持速度，靠油門和前翼一起控制下降率。","著地前輕輕拉槓桿拉平，讓滑橇平平地碰地。"],
+   tryIt:"爬升時盯著速度感：太慢就放低機頭，先把速度找回來。"},
+  thr:{title:"12 馬力與鏈條",en:"12 HP · CHAIN DRIVE",anchor:[0.55,0.68,0.1],look:{yaw:0.72,pitch:-0.42},
+   what:"你右邊這台小發動機只有 12 馬力（現代小汽車的一成不到），靠兩條鏈條帶動身後兩具推式螺旋槳，左右反向旋轉抵消扭力。油門就是控制它的功率，轉速表和碼錶在你前方的小木板上。",
+   how:["全油門也只有約 33 節，爬升要很有耐心。","螺旋槳在機翼後面「推」飛機，所以叫推式螺旋槳。","發動機就在飛行員旁邊，吵、震、還會噴油——1903 年的飛行就是這樣。"],
+   tryIt:"推油門看兩具螺旋槳反向加速，再切追隨視角看它們推著雙翼前進。",
+   live:function(){return "現在油門 "+Math.round(S.throttle*100)+"% · 發動機約 "+(S.throttle*12).toFixed(1)+" 馬力（全油門 12 馬力）"}},
+  yoke:{title:"臀部搖籃與機翼翹曲",en:"HIP CRADLE & WING WARPING",anchor:[-0.45,0.32,-0.35],look:{yaw:-0.05,pitch:-0.55},
+   what:"飛行員趴在下翼上，臀部卡在一個可以左右滑動的搖籃裡：臀部往左移，鋼索就把左翼尖扭出更大的迎角、右翼減小，飛機就向左傾斜轉彎——這叫「機翼翹曲」，是副翼的前身。手邊的槓桿控制前翼俯仰，方向舵和翹曲連動。",
+   how:["左右移動臀部（駕駛桿左右）＝翹曲機翼、傾斜轉彎。","拉槓桿（駕駛桿上推）＝前翼抬起、機頭上升。","反應慢又鈍，輸入要提前、幅度要穩。"],
+   tryIt:"左右推駕駛桿，看臀部搖籃滑動、翼尖扭轉；這就是 1903 年的「副翼」。",
+   q:"想讓原型機向左傾斜轉彎，飛行員要？",
+   opts:["臀部往左移，拉鋼索翹曲機翼","轉動方向盤","踩油門踏板"],ans:0,
+   explain:"沒錯。臀部搖籃拉動鋼索扭轉翼尖，這就是機翼翹曲——現代副翼的前身。"},
+  flap:{title:"滑橇，沒有輪子",en:"SKIDS · NO FLAPS, NO GEAR",anchor:[-0.85,-0.5,-1.3],look:{yaw:-0.42,pitch:-0.72},
+   what:"原型機沒有襟翼、沒有起落架、沒有輪子，靠兩根木滑橇在地面滑行和著地。1903 年它是在一條木軌上起飛的，降落就是滑進沙地停下來。",
+   how:["沒有襟翼，失速速度就是固定的約 {stallKt} 節。","著地靠滑橇摩擦減速，草地和跑道都可以落。","下降率小、機翼放平，滑橇才不會插進土裡。"],
+   tryIt:"按 F 或 G 看看——這台飛機根本沒有那兩個東西，系統會提醒你。",
+   q:"萊特原型機降落時靠什麼著地？",
+   opts:["兩根木滑橇","三支輪子起落架","水上浮筒"],ans:0,
+   explain:"對，就是滑橇。它沒有輪子，起飛靠木軌，降落滑進沙地停下。",
+   live:function(){return "沒有襟翼、沒有起落架——兩根滑橇就是全部"}}
  }
 };
 function effLesson(i){
@@ -6801,8 +7845,14 @@ function effLesson(i){
   return out;
 }
 function lessonText(s){
-  return String(s).split("{ac}").join(curAC().name)
-    .split("{liftKt}").join(liftKt()).split("{stallKt}").join(stallKt());
+  var spec=curAC();
+  return String(s).split("{ac}").join(spec.name)
+    .split("{liftKt}").join(liftKt()).split("{stallKt}").join(stallKt())
+    .split("{controlName}").join(spec.controlName||"駕駛桿")
+    .split("{pullName}").join(spec.pullName||"桿")
+    .split("{tutAlt}").join(spec.tutAlt||120)
+    .split("{tutTurn}").join(spec.tutTurn||60)
+    .split("{landHint}").join(spec.landHint||"");
 }
 function learnedCount(){var n=0;LESSONS.forEach(function(L){if(learned[L.id])n++});return n}
 function updateLearnUI(){
@@ -6853,7 +7903,7 @@ function openLesson(i,moveCam){
 }
 function updateLessonLive(){
   if(!lessonOpen||currentLesson<0||!S)return;
-  try{$("lessonLive").textContent=LESSONS[currentLesson].live()}catch(e){}
+  try{$("lessonLive").textContent=effLesson(currentLesson).live()}catch(e){}
 }
 function answerQuiz(idx,btn){
   var L=effLesson(currentLesson);
@@ -6918,8 +7968,9 @@ function updateHotspots(){
   var els=hotspotEls;
   camera.getWorldDirection(_hsDir);
   var cs=curAC().cockpitScale,cp=curAC().cockpitPos;
-  LESSONS.forEach(function(L,i){
+  LESSONS.forEach(function(L0,i){
     var el=els[i];if(!el)return;
+    var L=effLesson(i);
     _hsV.set(cp[0]+L.anchor[0]*cs,cp[1]+L.anchor[1]*cs,cp[2]+L.anchor[2]*cs);
     plane.localToWorld(_hsV);
     var facing=(_hsV.x-camera.position.x)*_hsDir.x+
@@ -7061,6 +8112,7 @@ $("btnGear").addEventListener("click",function(){initAudio();toggleGear()});
 
 function toggleFlaps(){
   if(!S||paused)return;
+  if(curAC().noFlap){toast("萊特原型機沒有襟翼——1903 年還沒發明");beep(300,0.12,"triangle",0.09);return}
   S.flaps=!S.flaps;
   $("btnFlap").classList.toggle("on",S.flaps);
   $("lightFlap").classList.toggle("on",S.flaps);
@@ -7069,6 +8121,7 @@ function toggleFlaps(){
 }
 function toggleGear(){
   if(!S||paused)return;
+  if(curAC().noGear){toast("萊特原型機沒有起落架，只有兩根滑橇");beep(300,0.12,"triangle",0.09);return}
   if(S.grounded){toast("在地面不能收起落架——有安全鎖保護");beep(300,0.12,"triangle",0.09);return}
   S.gear=!S.gear;
   $("btnGear").classList.toggle("on",S.gear);
@@ -7080,7 +8133,7 @@ function cycleCam(){
   camMode=(camMode+1)%3;
   syncViewUI();
   if(camMode===1)$("lookHint").classList.add("on");
-  toast(["追隨視角","座艙視角 · 拖曳環顧面板","機翼視角"][camMode]);
+  toast(["追隨視角",curAC().cockpitToast||"座艙視角 · 拖曳環顧面板","機翼視角"][camMode]);
   beep(700,0.08,"triangle",0.08);
 }
 function toggleMute(){
@@ -7147,6 +8200,7 @@ function updateHUD(){
 
 /* ================= rings logic ================= */
 function updateRingColors(){
+  if(!S)return;
   rings.forEach(function(r,i){
     var isNext=(i===S.ringIdx&&!r.done);
     if(r.done){
@@ -7166,7 +8220,7 @@ function checkRings(){
   var r=rings[S.ringIdx];
   if(S.pos.distanceTo(r.pos)<16.5*ringScale){
     r.done=true;S.ringIdx++;S.ringsDone++;
-    var quick=(S.time-S.lastRingT)<26;
+    var quick=(S.time-S.lastRingT)<(curAC().comboWindow||26);
     S.combo=quick?S.combo+1:0;
     var pts=100+S.combo*50;
     S.score+=pts;S.lastRingT=S.time;
@@ -7193,7 +8247,7 @@ function stepPhysics(dt){
   /* throttle keys */
   if(keys["shift"])S.thrTarget=clamp(S.thrTarget+dt*0.55,0,1);
   if(keys["control"])S.thrTarget=clamp(S.thrTarget-dt*0.55,0,1);
-  S.throttle+=(S.thrTarget-S.throttle)*Math.min(1,dt*1.6);
+  S.throttle+=(S.thrTarget-S.throttle)*Math.min(1,dt*(curAC().thrRate||1.6));
   S.brake=!!keys[" "]||brakeHeld;
 
   var groundH=Math.max(terrainH(S.pos.x,S.pos.z),-2.2);
@@ -7209,6 +8263,9 @@ function stepPhysics(dt){
     var brakeF=S.brake?P.brake:0;
     S.speed+=(thrust-drag-rollFric-brakeF)*dt;
     if(S.speed<0)S.speed=0;
+    /* throttle closed (or brake held) at walking pace = fully parked:
+       static friction holds it still instead of creeping forever */
+    if(S.speed<0.4&&(S.thrTarget<0.01||S.brake))S.speed=0;
     /* steering: rudder + stick roll input on ground */
     var steer=(inp.rud+inp.roll*0.7)*clamp(S.speed/14,0,1)*P.steer;
     S.heading+=steer*dt*(S.speed>1?1:0);
@@ -7246,8 +8303,8 @@ function stepPhysics(dt){
     S.roll=clamp(S.roll+rollRate*dt,-P.rollMax,P.rollMax);
     if(Math.abs(inp.roll)<0.05)S.roll+=(0-S.roll)*Math.min(1,dt*P.stability);  // gentle stability
     /* coordinated turn from bank + rudder */
-    var turnRate=(Math.tan(clamp(S.roll,-1.1,1.1))*9.81/Math.max(S.speed,16))*0.92
-                +inp.rud*0.16*eff;
+    var turnRate=((Math.tan(clamp(S.roll,-1.1,1.1))*9.81/Math.max(S.speed,16))*0.92
+                +inp.rud*0.16*eff)*(curAC().turnMul||1);
     S.heading+=turnRate*dt;
 
     var fwd=new THREE.Vector3(
@@ -7265,7 +8322,7 @@ function stepPhysics(dt){
     S.flightTime+=dt;
     if(S.stall){S.shake=Math.min(1,S.shake+dt*3);
       stallBeepT-=dt;if(stallBeepT<=0){beep(1180,0.13,"square",0.05);stallBeepT=0.55}}
-    else S.shake=Math.max(0,S.shake-dt*2.5);
+    /* shake decay lives in frame() so it also settles on the ground */
 
     /* soft world boundary: gentle push back */
     var rr=Math.hypot(S.pos.x,S.pos.z);
@@ -7285,7 +8342,7 @@ function stepPhysics(dt){
       if(bank>P.landBank)return crash("機翼先觸地，飛機翻了過去。著地前先把機翼放平。");
       if(nose<-0.28)return crash("機頭先撞上地面。拉平（flare）再著地。");
       var onPaved=onRunway||(S.pos.x>25&&S.pos.x<185&&S.pos.z>140&&S.pos.z<360);
-      if(!onPaved&&Math.abs(S.pos.x)>60)return crash("迫降在野地，起落架陷進土裡。");
+      if(!onPaved&&Math.abs(S.pos.x)>60&&!curAC().grassOk)return crash("迫降在野地，起落架陷進土裡。");
       /* successful touchdown */
       S.pos.y=floorY;S.grounded=true;S.landed=true;
       S.touchdownVs=vs;S.pitch=Math.min(S.pitch,0.05);S.roll=0;
@@ -7310,7 +8367,8 @@ function stepPhysics(dt){
   gearGroup.scale.set(1,Math.max(0.12,S.gearAnim),1);
 
   /* control surface deflection */
-  aileronR.rotation.x=inp.roll*0.5;aileronL.rotation.x=-inp.roll*0.5;
+  var ailMul=curAC().aileronMul||1;
+  aileronR.rotation.x=inp.roll*0.5*ailMul;aileronL.rotation.x=-inp.roll*0.5*ailMul;
   elevator.rotation.x=-inp.pitch*0.45;
   rudder.rotation.y=inp.rud*0.5+(S.grounded?inp.roll*0.25:0);
   var flapTarget=S.flaps?0.62:0;
@@ -7344,27 +8402,27 @@ function crash(reason){
 var tut={step:0,headingAtStart:0,maxAltSeen:0};
 var TUT_STEPS=[
  {title:"第 1 步：推油門",
-  body:"把右側<b>油門滑桿</b>往上推到 <b>80% 以上</b>（鍵盤按住 <kbd>Shift</kbd>），看中央控制台的油門手柄跟著往前、轉速表上升。飛機需要速度才能產生升力。",
+  body:"把右側<b>油門滑桿</b>往上推到 <b>80% 以上</b>（鍵盤按住 <kbd>Shift</kbd>），看發動機轉速上升。飛機需要速度才能產生升力。",
   hint:function(){return "目前油門 "+Math.round(S.throttle*100)+"% · 目標 80%"},
   done:function(){return S.throttle>0.8},pulse:"throttleTrack"},
  {title:"第 2 步：加速並起飛",
-  body:"保持油門，速度到約 <b>{liftKt} 節</b>時，把<b>駕駛桿往上推</b>（鍵盤 <kbd>W</kbd>）輕輕抬頭，{ac}就會離地。別拉太猛，小心尾巴擦地。",
+  body:"保持油門，速度到約 <b>{liftKt} 節</b>時，把<b>駕駛桿往上推</b>（鍵盤 <kbd>W</kbd>）輕輕拉{pullName}抬頭，{ac}就會離地。別拉太猛，小心尾巴擦地。",
   hint:function(){return "目前空速 "+Math.round(S.speed*1.944)+" 節 · 起飛約 "+liftKt()+" 節"},
   done:function(){return !S.grounded},pulse:"stickBase"},
- {title:"第 3 步：爬升到 120 米",
-  body:"維持抬頭姿勢爬升。看面板右上<b>高度表</b>（學習點 3），爬到 <b>120 米</b>（約 400 英尺）以上。速度掉太多會失速——油門保持大一點。",
-  hint:function(){return "目前高度 "+Math.max(0,Math.round(S.pos.y-GEAR_H))+" 米 · 目標 120 米"},
-  done:function(){return S.pos.y-GEAR_H>120}},
+ {title:"第 3 步：爬升到 {tutAlt} 米",
+  body:"維持抬頭姿勢爬升。看<b>高度</b>（學習點 3），爬到 <b>{tutAlt} 米</b>以上。速度掉太多會失速——油門保持大一點，爬不動就先放低機頭增速。",
+  hint:function(){return "目前高度 "+Math.max(0,Math.round(S.pos.y-GEAR_H))+" 米 · 目標 "+(curAC().tutAlt||120)+" 米"},
+  done:function(){return S.pos.y-GEAR_H>(curAC().tutAlt||120)}},
  {title:"第 4 步：傾斜轉彎",
-  body:"飛機靠<b>傾斜機翼</b>轉彎：左下駕駛桿往左或往右推（<kbd>A</kbd>/<kbd>D</kbd>），看面前的駕駛軛跟著轉、姿態儀地平線傾斜。試著轉彎 <b>60 度</b>，再把機翼放平。",
-  hint:function(){return "已轉彎 "+Math.round(Math.abs(angDiff(S.heading,tut.headingAtStart))*RAD)+" 度 · 目標 60 度"},
-  done:function(){return Math.abs(angDiff(S.heading,tut.headingAtStart))>60*DEG},pulse:"stickBase"},
+  body:"飛機靠<b>傾斜機翼</b>轉彎：左下駕駛桿往左或往右推（<kbd>A</kbd>/<kbd>D</kbd>），看面前的{controlName}跟著動、地平線傾斜。試著轉彎 <b>{tutTurn} 度</b>，再把機翼放平。",
+  hint:function(){return "已轉彎 "+Math.round(Math.abs(angDiff(S.heading,tut.headingAtStart))*RAD)+" 度 · 目標 "+(curAC().tutTurn||60)+" 度"},
+  done:function(){return Math.abs(angDiff(S.heading,tut.headingAtStart))>(curAC().tutTurn||60)*DEG},pulse:"stickBase"},
  {title:"第 5 步：穿越金色光圈",
   body:"跟著畫面上方的<b>金色箭頭</b>飛，穿過前方的<b>金色光圈</b>。不用完全正中，穿過去就算成功！",
   hint:function(){return "距離光圈 "+Math.round(S.pos.distanceTo(rings[S.ringIdx].pos))+" 米"},
   done:function(){return tut.ringDone}},
  {title:"第 6 步：降落回跑道",
-  body:"最後一課：飛回機場，對準跑道。降落前放下<b>襟翼</b>（<kbd>F</kbd>）減速，油門收到約 30%，下降率控制在 <b>3 米/秒</b>內，著地前輕輕抬頭拉平。太難的話可以跳過這步——自由飛行隨時能練。",
+  body:"最後一課：飛回機場，對準跑道。{landHint}。太難的話可以跳過這步——自由飛行隨時能練。",
   hint:function(){return "距離機場 "+Math.round(Math.hypot(S.pos.x,S.pos.z))+" 米 · 高度 "+Math.max(0,Math.round(S.pos.y-GEAR_H))+" 米"},
   done:function(){return tut.landed||(S.grounded&&S.speed<2)}}
 ];
@@ -7376,7 +8434,7 @@ function tutShow(){
   for(var i=0;i<TUT_STEPS.length;i++)
     dots+='<i class="'+(i<tut.step?"done":i===tut.step?"cur":"")+'"></i>';
   $("tutDots").innerHTML=dots;
-  $("tutTitle").textContent=st.title;
+  $("tutTitle").textContent=lessonText(st.title);
   $("tutBody").innerHTML=lessonText(st.body);
   $("tutHint").textContent=st.hint?st.hint():"";
   ["throttleTrack","stickBase"].forEach(function(id){$(id).classList.remove("pulse")});
@@ -7447,8 +8505,8 @@ function startFlight(withTutorial){
   }else{
     mode="free";
     $("tutorial").classList.remove("on");
-    setObjective("自由飛行","推油門到 80%+，"+liftKt()+" 節時拉桿起飛");
-    toast(curAC().name+" · 跑道 36 已清空 · 拖曳畫面可環顧座艙");
+    setObjective("自由飛行","推油門到 80%+，"+liftKt()+" 節時拉"+(curAC().pullName||"桿")+"起飛");
+    toast(curAC().name+" · 跑道 36 已清空 · 拖曳畫面可環顧"+(curAC().era==="wright"?"雙翼":"座艙"));
   }
   syncViewUI();
   snapCamera();
@@ -7468,7 +8526,7 @@ function startLearn(){
   $("objLabel").textContent="座艙學習 · "+curAC().name;
   setLook(0.04,-0.34,"panel");
   $("lookHint").classList.add("on");
-  setObjective("認識座艙儀表","點數字標籤，依序認識 8 個學習點");
+  setObjective(curAC().learnObjective||"認識座艙儀表","點數字標籤，依序認識 8 個學習點");
   syncViewUI();updateHUD();
   toast("歡迎登上"+curAC().name+"！拖曳環顧面板，點 1 號標籤開始",3400);
   snapCamera();
@@ -7569,10 +8627,11 @@ function updateCamera(dt,t){
     plane.updateMatrixWorld();
     var portrait=innerWidth<innerHeight;
     var cs=curAC().cockpitScale,cp=curAC().cockpitPos;
+    var eyeLocal=curAC().eye||[-0.33,0.98,0];
     var eye=plane.localToWorld(new THREE.Vector3(
-      cp[0]+(-0.33+Math.sin(lookYaw)*0.07)*cs,
-      cp[1]+0.98*cs,
-      cp[2]+(portrait?0.02:-0.02)*cs));
+      cp[0]+(eyeLocal[0]+Math.sin(lookYaw)*0.07)*cs,
+      cp[1]+eyeLocal[1]*cs,
+      cp[2]+(eyeLocal[2]+(portrait?0.02:-0.02))*cs));
     camera.position.copy(eye);
     if(S.shake>0.02&&!reduced){
       camera.position.x+=(Math.random()-0.5)*S.shake*0.03;
@@ -7641,7 +8700,7 @@ function frame(){
       lastInput=inputAxes();
       if(keys["shift"])S.thrTarget=clamp(S.thrTarget+dt*0.55,0,1);
       if(keys["control"])S.thrTarget=clamp(S.thrTarget-dt*0.55,0,1);
-      S.throttle+=(S.thrTarget-S.throttle)*Math.min(1,dt*1.6);
+      S.throttle+=(S.thrTarget-S.throttle)*Math.min(1,dt*(curAC().thrRate||1.6));
       S.brake=!!keys[" "]||brakeHeld;
       updateHUD();
     }
@@ -7653,6 +8712,10 @@ function frame(){
       if(keys["k"]){lookPitchT=clamp(lookPitchT-lookRate*0.7,-0.95,0.62);lookMoved=true}
       if(lookMoved){setLook(lookYawT,lookPitchT,null);$("lookHint").classList.remove("on")}
     }
+    /* camera shake always settles — touchdown/crash thump fades out even
+       parked, paused or on the end card; only an active stall keeps feeding it */
+    if(S&&S.shake>0&&!(flying&&!S.grounded&&S.stall))
+      S.shake=Math.max(0,S.shake-dt*1.9);
     var inCockpit=camMode===1&&mode!=="menu";
     if(cockpitGroup)cockpitGroup.visible=inCockpit;
     curAC().parts.canopy.forEach(function(m){if(m)m.visible=!inCockpit});
@@ -7711,7 +8774,7 @@ setTimeOfDay("day");
 selectAircraft("light");
 resetFlight();
 syncViewUI();
-frame();
+requestAnimationFrame(frame);   /* first render after load, never blocks it */
 })();
 
 
